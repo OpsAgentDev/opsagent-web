@@ -124,6 +124,11 @@ describe("movers", () => {
     expect(m.down.map((c) => c.service)).toEqual(["B"]);
   });
   it("limits each side", () => expect(movers(changes, 1).up.map((c) => c.service)).toEqual(["A"]));
+  it("leaves out a change that rounds to $0.00, because it would read as a mistake", () => {
+    const tiny = serviceChanges([row(back(0), "Tiny", "0.0041"), row(back(1), "Real", "1.0000")], NEWEST);
+    const m = movers(tiny);
+    expect(m.up.map((c) => c.service)).toEqual(["Real"]);
+  });
   it("is empty for nothing", () => expect(movers([])).toEqual({ up: [], down: [] }));
 });
 

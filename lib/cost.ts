@@ -92,9 +92,12 @@ export function serviceChanges(rows: Row[], newest: string): ServiceChange[] {
 /** The services that grew most and fell most (dollars), at most `n` each; unchanged services are in neither. */
 export function movers(changes: ServiceChange[], n = 3) {
   const by = (a: ServiceChange, b: ServiceChange) => Math.abs(b.change) - Math.abs(a.change) || a.service.localeCompare(b.service);
+  // A change under half a cent renders as "$0.00", which reads as a mistake in a list of the biggest
+  // changes, so it is not one.
+  const visible = (units: number) => Math.round(Math.abs(units) / 100) > 0;
   return {
-    up: changes.filter((c) => c.change > 0).sort(by).slice(0, n),
-    down: changes.filter((c) => c.change < 0).sort(by).slice(0, n),
+    up: changes.filter((c) => c.change > 0 && visible(c.change)).sort(by).slice(0, n),
+    down: changes.filter((c) => c.change < 0 && visible(c.change)).sort(by).slice(0, n),
   };
 }
 
