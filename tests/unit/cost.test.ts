@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dailyTotals, dayText, flaggedDays, isDay, movers, parseUsd, percentText, periods, serviceChanges, signedUsd, usd } from "@/lib/cost";
+import { dailyCharges, dailyTotals, dayText, flaggedDays, isDay, movers, parseUsd, percentText, periods, serviceChanges, signedUsd, usd } from "@/lib/cost";
 
 const row = (day: string, service: string, amount_usd: string) => ({ day, service, amount_usd });
 /** Day `n` back from 2026-11-30 (n = 0 is the newest day). */
@@ -31,7 +31,25 @@ describe("dailyTotals", () => {
   });
 });
 
+describe("dailyCharges", () => {
+  it("keeps charges only, so a credit never draws a dip no invoice had", () => {
+    const t = dailyCharges([row("2026-11-02", "EC2", "5.0000"), row("2026-11-01", "EC2", "1.0000"), row("2026-11-02", "Support", "-2.5000")]);
+    expect(t).toEqual([{ day: "2026-11-01", units: 10000 }, { day: "2026-11-02", units: 50000 }]);
+  });
+  it("leaves out a day with credits and no charges", () => {
+    expect(dailyCharges([row("2026-11-01", "Support", "-2.5000"), row("2026-11-02", "EC2", "1.0000")]))
+      .toEqual([{ day: "2026-11-02", units: 10000 }]);
+  });
+  it("is empty for no rows", () => {
+    expect(dailyCharges([])).toEqual([]);
+  });
+});
+
 describe("periods", () => {
+  it("splits charges from credits, so the headline is gross and the net is still available", () => {
+    const p = periods([row(back(0), "EC2", "5.0000"), row(back(1), "Support", "-2.0000"), row(back(40), "EC2", "4.0000")], NEWEST);
+    expect(p).toMatchObject({ currentCharges: 50000, currentCredits: -20000, currentTotal: 30000, previousCharges: 40000, previousCredits: 0, previousTotal: 40000 });
+  });
   it("anchors on the newest day: the 30th day back is current, the 31st is previous, the 60th is previous, the 61st is out", () => {
     const rows = [row(back(0), "A", "1"), row(back(29), "A", "2"), row(back(30), "A", "4"), row(back(59), "A", "8"), row(back(60), "A", "16")];
     const p = periods(rows, NEWEST);
@@ -44,7 +62,7 @@ describe("periods", () => {
     expect([p.currentDays, p.previousDays]).toEqual([2, 1]);
   });
   it("handles empty data", () => {
-    expect(periods([], NEWEST)).toMatchObject({ currentTotal: 0, previousTotal: 0, currentDays: 0, previousDays: 0 });
+    expect(periods([], NEWEST)).toMatchObject({ currentTotal: 0, previousTotal: 0, currentDays: 0, previousDays: 0, currentCharges: 0, currentCredits: 0 });
   });
 });
 

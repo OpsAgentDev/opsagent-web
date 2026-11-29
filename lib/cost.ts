@@ -33,12 +33,27 @@ function readable(rows: Row[]): { day: string; service: string; units: number }[
   });
 }
 
-/** All services summed per day, oldest first. */
+/** All services summed per day, oldest first, with credits netting off. */
 export function dailyTotals(rows: Row[]): Total[] {
   const byDay = new Map<string, number>();
   for (const r of readable(rows)) byDay.set(r.day, (byDay.get(r.day) ?? 0) + r.units);
   return [...byDay].map(([day, units]) => ({ day, units })).sort((a, b) => a.day.localeCompare(b.day));
 }
+
+/**
+ * Charges only, per day, oldest first: a negative row is an AWS credit or refund, not a service that
+ * spent less, so it is left out here and shown on its own line. Days with credits and no charges stay
+ * out of the chart rather than drawing a dip no invoice had.
+ */
+export function dailyCharges(rows: Row[]): Total[] {
+  const byDay = new Map<string, number>();
+  for (const r of readable(rows)) if (r.units > 0) byDay.set(r.day, (byDay.get(r.day) ?? 0) + r.units);
+  return [...byDay].map(([day, units]) => ({ day, units })).sort((a, b) => a.day.localeCompare(b.day));
+}
+
+/** Charges and credits are different facts: gross spend before AWS credits is what the customer bought. */
+const charges = (xs: { units: number }[]) => xs.reduce((n, x) => n + (x.units > 0 ? x.units : 0), 0);
+const credits = (xs: { units: number }[]) => xs.reduce((n, x) => n + (x.units < 0 ? x.units : 0), 0);
 
 /** The newest 30 days ending on `newest`, and the 30 before them. Days with no rows simply do not count. */
 export function periods(rows: Row[], newest: string) {
@@ -49,7 +64,7 @@ export function periods(rows: Row[], newest: string) {
   const previous = inRows.filter((r) => age(r.day) >= WINDOW_DAYS);
   const sum = (xs: { units: number }[]) => xs.reduce((n, x) => n + x.units, 0);
   const count = (xs: { day: string }[]) => new Set(xs.map((x) => x.day)).size;
-  return { current, previous, currentTotal: sum(current), previousTotal: sum(previous), currentDays: count(current), previousDays: count(previous) };
+  return { current, previous, currentTotal: sum(current), previousTotal: sum(previous), currentDays: count(current), previousDays: count(previous), currentCharges: charges(current), currentCredits: credits(current), previousCharges: charges(previous), previousCredits: credits(previous) };
 }
 
 /** Per service: newest 30 days, the 30 before, and the change. Largest current spend first. No percent from a previous of zero or less. */

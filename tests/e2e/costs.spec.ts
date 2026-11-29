@@ -19,7 +19,7 @@ test("the Spend page shows the stored 60 days, the flagged day, and an empty sta
   await expect(page.getByRole("heading", { name: "Spend", exact: true })).toBeVisible();
   // en-GB writes September as "Sep" or "Sept" depending on the browser's ICU data.
   await expect(page.getByTestId("spend-note")).toHaveText(
-    /^Unblended cost per Cost Explorer, through 30 Sept? 2026\. The newest days can still change\.$/,
+    /^Unblended charges per Cost Explorer, before AWS credits, through 30 Sept? 2026\. The newest days can still change\.$/,
   );
   await expect(page.getByTestId("spend-summary")).toContainText(/Newest 30 days: \$[\d,]+\.\d\d\. Previous 30 days: \$[\d,]+\.\d\d\./);
   await expect(page.getByTestId("spend-short")).toHaveCount(0);
