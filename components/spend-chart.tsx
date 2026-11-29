@@ -22,7 +22,7 @@ const niceCeil = (x: number) => {
  * Credits can push a day below zero, so the axis spans the data and always includes zero.
  * shortcut: x is the day's place in the list, so a missing day is not shown as a gap; fine while Cost Explorer returns every day.
  */
-export function SpendChart({ totals }: { totals: Total[] }) {
+export function SpendChart({ totals, title = "Daily total" }: { totals: Total[]; title?: string }) {
   const fill = useId();
   if (totals.length < 2) return null;
   const hi = niceCeil(Math.max(0, ...totals.map((t) => t.units)));
@@ -36,7 +36,7 @@ export function SpendChart({ totals }: { totals: Total[] }) {
   return (
     <figure className="ov-panel ov-trend" aria-labelledby="spend-title">
       <figcaption className="ov-head">
-        <p className="ov-title" id="spend-title">Daily total</p>
+        <p className="ov-title" id="spend-title">{title}</p>
         <span className="ov-sub">Last {totals.length} days</span>
       </figcaption>
       <div className="ov-plot" aria-hidden="true">
@@ -66,7 +66,7 @@ export function SpendChart({ totals }: { totals: Total[] }) {
         <div className="ov-xs"><span>{dayText(first.day)}</span><span>{dayText(last.day)}</span></div>
       </div>
       <table className="ov-sr">
-        <caption>Total spend for each of the last {totals.length} days</caption>
+        <caption>{title} for each of the last {totals.length} days</caption>
         <thead><tr><th scope="col">Day</th><th scope="col">Total (USD)</th></tr></thead>
         <tbody>{totals.map((t) => <tr key={t.day}><td>{dayText(t.day)}</td><td>{usd(t.units)}</td></tr>)}</tbody>
       </table>
