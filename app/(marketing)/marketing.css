@@ -178,6 +178,7 @@ body:has(.mkt) { background: var(--bg); }
   color: var(--soft);
 }
 .mkt .site-footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.mkt .site-footer-guides { flex-basis: 100%; }
 .mkt .site-footer a { color: var(--body); }
 .mkt .site-footer-badges { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 24px; border-top: 1px solid var(--line); }
 .mkt .site-footer-badges img { display: block; height: 40px; width: auto; }
