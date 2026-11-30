@@ -7,6 +7,8 @@ export type Step = Sourced & { command?: string };
 
 export type ProblemEntry = {
   slug: string;
+  /** Short link text for the footer. */
+  short: string;
   /** Page title and search-result title. */
   title: string;
   /** Meta description. */
@@ -45,6 +47,7 @@ const LOGS = "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-w
 export const PROBLEMS: ProblemEntry[] = [
   {
     slug: "old-iam-access-keys",
+    short: "Old IAM access keys",
     title: "Find old and unused IAM access keys in AWS · OpsAgent",
     description: "List the IAM access keys in your AWS account that are old or never used, and rotate them safely. A free checker runs in your browser.",
     heading: "Find old and forgotten IAM access keys in your AWS account",
@@ -83,6 +86,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "acm-certificate-expiring",
+    short: "ACM certificate expiring",
     title: "ACM certificate expiring or renewal failed · OpsAgent",
     description: "Why an AWS ACM certificate does not renew, how to check its status and fix the DNS record, and how to get warned days before it expires.",
     heading: "Your ACM certificate is expiring or its renewal failed",
@@ -117,6 +121,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "security-group-open-to-the-world",
+    short: "Open security group",
     title: "Security group open to 0.0.0.0/0: find and fix · OpsAgent",
     description: "Find AWS security groups that open SSH, RDP or a database port to the whole internet, and close them. A free checker runs in your browser.",
     heading: "A security group is open to the whole internet",
@@ -149,6 +154,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "public-s3-bucket",
+    short: "Public S3 bucket",
     title: "Public S3 bucket: turn on block public access · OpsAgent",
     description: "Find S3 buckets that are public or have block public access off, and turn it on. Fix it with one command; nothing is read from your objects.",
     heading: "An S3 bucket is public, or could become public by mistake",
@@ -181,6 +187,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "missing-aws-backups",
+    short: "Missing AWS backups",
     title: "No AWS backups or failing backups: find gaps · OpsAgent",
     description: "Find EC2, EBS and RDS resources with no backup plan, failed backup jobs or one day of retention, and what to change. Read-only check.",
     heading: "Your AWS resources have no working backup",
@@ -217,6 +224,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "cloudtrail-guardduty-off",
+    short: "CloudTrail or GuardDuty off",
     title: "CloudTrail not logging or GuardDuty off · OpsAgent",
     description: "Check that an AWS CloudTrail trail is logging and GuardDuty is on in each region, and fix what is off. Read-only nightly check.",
     heading: "CloudTrail is not logging, or GuardDuty is switched off",
@@ -251,6 +259,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "surprise-aws-bill",
+    short: "Surprise AWS bill",
     title: "Surprise AWS bill: find the spike and idle spend · OpsAgent",
     description: "Find which AWS service jumped on your bill, and the volumes, IP addresses, load balancers and instances you pay for but do not use.",
     heading: "Your AWS bill jumped, or you pay for things you do not use",
