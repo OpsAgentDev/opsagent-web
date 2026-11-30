@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <main className="page">
       <h1>Privacy policy</h1>
-      <p className="lead">Last updated 23 November 2026</p>
+      <p className="lead">Last updated 30 November 2026</p>
       <p>
         OpsAgent is run by Binary Labs LLC. This page says what we store when you use it, why, and what you can ask
         us to do with it. For anything here, use the <Link href="/contact">contact form</Link>.
@@ -55,6 +55,9 @@ export default function Privacy() {
         <h2>Our customer list</h2>
         <p>
           We keep the account owner&apos;s name, email, company, plan and sign-up source in Binary Labs LLC&apos;s internal customer list (a private Google Sheet) to support you. We contact you about other Binary Labs products only if you turn that on in settings, and you can opt out any time.
+        </p>
+        <p>
+          If you start a trial, the founder may email you personally during it, and may mention your own findings by title and severity. Those emails go only to you, and reply &quot;stop&quot; to end them.
         </p>
       </section>
       <section>
