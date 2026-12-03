@@ -21,6 +21,8 @@
 - [OpsAgent vs Aikido Security](https://opsagent.dev/compare/aikido): Nightly read-only AWS checks for a flat price vs code, dependency and cloud scanning with fix pull requests; sourced and dated.
 - [OpsAgent vs Robusta](https://opsagent.dev/compare/robusta): Nightly read-only AWS checks for a flat price vs alert grouping and incident investigation on the Holmes agent, by quote; sourced and dated.
 - [OpsAgent vs NeuBird](https://opsagent.dev/compare/neubird): Nightly read-only AWS checks for a flat price vs an enterprise AI SRE sold in investigation credits; sourced and dated.
+- [OpsAgent vs Checkly](https://opsagent.dev/compare/checkly): Nightly read-only AWS checks for a flat price vs outside-in uptime, API and browser checks with AI root cause analysis; sourced and dated.
+- [OpsAgent vs Datadog](https://opsagent.dev/compare/datadog): Nightly read-only AWS checks for a flat price vs host-based infrastructure monitoring with logs, traces and AI investigations; sourced and dated.
 - [Find old and forgotten IAM access keys](https://opsagent.dev/problems/old-iam-access-keys): How to list old or never-used AWS access keys and rotate them safely; links the free credential report checker.
 - [ACM certificate expiring or renewal failed](https://opsagent.dev/problems/acm-certificate-expiring): Why ACM does not renew a certificate, how to check it and fix the DNS record.
 - [Security group open to the whole internet](https://opsagent.dev/problems/security-group-open-to-the-world): Find security groups open to 0.0.0.0/0 on admin ports and close them; links the free checker.
