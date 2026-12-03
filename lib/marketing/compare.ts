@@ -62,6 +62,9 @@ const PROWLER_FIXER = `${PROWLER_DOCS}/user-guide/cli/tutorials/fixer.md`;
 const PROWLER_SCHEDULE = `${PROWLER_DOCS}/user-guide/tutorials/prowler-scan-scheduling.md`;
 const PROWLER_MCP = `${PROWLER_DOCS}/getting-started/products/prowler-mcp.md`;
 
+const IAN_HOME = "https://iancloud.ai/";
+const IAN_PRICING = "https://iancloud.ai/pricing";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -353,6 +356,70 @@ export const COMPARE: CompareEntry[] = [
       ...NOT_DO_BASE,
       "It does not assess your account against CIS, SOC 2, ISO 27001 or PCI DSS.",
       "It cannot be self-hosted; it is a hosted service.",
+    ],
+  },
+  {
+    slug: "ian-cloud",
+    name: "IAN Cloud",
+    title: "IAN Cloud alternative for small teams · OpsAgent",
+    description:
+      "IAN Cloud runs a five-agent DevOps team that acts on your cloud from $1,500 a month. OpsAgent checks AWS read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "A team of specialized AI agents that operates your cloud infrastructure: cost, security, incidents, deploys and resource ops. Five agents — cost, security, incident, deployment and resource ops — share context through its orchestration layer, Hermes.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "A mid-market platform team of 3 to 8 engineers, which its page says replaces 2 to 4 platform engineers of labour.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Install its Claude skill or CLI and bring your own AWS credentials for a read-only audit, with no signup. To let the agents act, you upgrade that role to its Operate tier.",
+        opsagent: SIGN_UP,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Price",
+        them: "The audit is free at $0 with no signup and no card. Platform starts at $1,500 a month, self-serve and usage-based, and Managed starts at $5,000 a month with a named engineer. It also says it charges 50% of what it saves you on cloud costs, and nothing when there are no savings.",
+        opsagent: PRICE,
+        sourceUrl: IAN_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "On its Operate tier, reversible changes run automatically while irreversible or out-of-policy actions wait at an approval gate; its Administer tier always requires explicit human approval. Every material action is appended to an immutable audit trail.",
+        opsagent: NO_CHANGES,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Clouds",
+        them: "AWS is live; Google Cloud, Azure and Kubernetes are described as on the roadmap.",
+        opsagent: AWS_ONLY,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "MCP-first: it is driven from Claude, Cursor, Claude Code or any MCP client, and its web app is for the audit trail and approvals rather than daily work.",
+        opsagent: AI_AGENTS,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Where IAN Cloud fits better",
+        them: "When you want the work done, not only reported: it cleans up idle resources, remediates security exposure, triages incidents and runs deployments, under an approval gate and an audit trail.",
+        opsagent: "OpsAgent does not apply fixes, run deployments or triage incidents. It reports what it found and leaves the change to you.",
+        sourceUrl: IAN_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not apply fixes, remediate findings, run deployments or triage incidents.",
+      "It does not replace engineering labour or place a named engineer on your account.",
+      "It does not store your logs and metrics or page you when something breaks.",
     ],
   },
 ];
