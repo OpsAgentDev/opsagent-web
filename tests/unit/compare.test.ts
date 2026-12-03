@@ -22,6 +22,7 @@ const HOSTS: Record<string, RegExp> = {
   prowler: /^(docs\.)?prowler\.com$/,
   "ian-cloud": /^(www\.)?iancloud\.ai$/,
   "better-stack": /^(www\.)?betterstack\.com$/,
+  cloudthinker: /^(www\.)?cloudthinker\.io$/,
   "trusted-advisor-security-hub": /(^|\.)amazon\.com$/,
 };
 
