@@ -83,6 +83,9 @@ const ROB_PRICING = "https://home.robusta.dev/pricing";
 const NB_HOME = "https://neubird.ai/";
 const NB_PRICING = "https://neubird.ai/pricing";
 
+const CHK_HOME = "https://www.checklyhq.com/";
+const CHK_PRICING = "https://www.checklyhq.com/pricing/";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -828,6 +831,70 @@ export const COMPARE: CompareEntry[] = [
       "It does not investigate incidents or correlate telemetry to a root cause.",
       "It does not act on production, with or without approval, or keep an incident memory.",
       "It does not buy credits, quote enterprise plans or run in your own VPC.",
+    ],
+  },
+  {
+    slug: "checkly",
+    name: "Checkly",
+    title: "Checkly alternative for small teams · OpsAgent",
+    description:
+      "Checkly watches your pages and APIs from outside, from $29 a month per module. OpsAgent checks your AWS account read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Runs scheduled checks against your site, APIs and user journeys from outside your network, alerts you when one fails, and offers AI root cause analysis on the failure. It also publishes status pages and keeps OpenTelemetry traces.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: CHK_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Developers and their agents, monitoring as code. It says plainly that it is not an APM or a log aggregator: it watches the application the way a customer does.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: CHK_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Sign up free with no card, run its setup from the command line, then deploy checks to 22 or more locations. Checks can live in your repository as TypeScript or JavaScript.",
+        opsagent: SIGN_UP,
+        sourceUrl: CHK_HOME,
+      },
+      {
+        label: "Price",
+        them: "Three modules priced separately. Hobby is $0. Starter is $29 a month for Detect, $12 for Communicate and $19 for Resolve, or $24, $9 and $12 billed annually, with 3 users, 50 monitors, 3,000 browser runs and 50 AI root cause analyses. Team is $80, $34 and $49 monthly, with 10 users, 75 monitors, 12,000 browser runs and 150 analyses. Enterprise is quoted, and annual billing saves about 20%.",
+        opsagent: PRICE,
+        sourceUrl: CHK_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "It installs nothing in your infrastructure and tests from outside, the way a customer would. Its write protection guards changes to your monitoring configuration: a write through its CLI returns a confirmation prompt an agent has to answer explicitly.",
+        opsagent: NO_CHANGES,
+        sourceUrl: CHK_HOME,
+      },
+      {
+        label: "What it watches",
+        them: "The paths a user takes: URLs, TCP ports, DNS, APIs and multi-step browser journeys, cron heartbeats, and certificate expiry. It reports what a customer would experience, not what the account's configuration is.",
+        opsagent: "The AWS account's configuration and state, through a read-only role: public snapshots and buckets, open ports, root MFA, access keys, backups, certificates, logging, encryption, idle resources and IAM trust policies.",
+        sourceUrl: CHK_PRICING,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Built for agents: an MCP server over Streamable HTTP, installable agent skills, and a CLI whose write commands must be confirmed before they run.",
+        opsagent: AI_AGENTS,
+        sourceUrl: CHK_HOME,
+      },
+      {
+        label: "Where Checkly fits better",
+        them: "When you need to know whether the product works right now, from where your customers are: a login flow, a checkout, an endpoint, a cron that stopped calling in. It also gives you a status page during the incident.",
+        opsagent: "OpsAgent does not test your pages, APIs or user journeys, and it does not publish a status page. It checks the AWS account on a schedule and reports what it found.",
+        sourceUrl: CHK_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not run uptime, synthetic or API checks against your site.",
+      "It does not publish status pages or notify your customers.",
+      "It does not monitor cron jobs or heartbeats, or analyse failing checks.",
     ],
   },
 ];

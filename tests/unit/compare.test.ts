@@ -27,6 +27,7 @@ const HOSTS: Record<string, RegExp> = {
   aikido: /^(www\.)?aikido\.dev$/,
   robusta: /^(home\.)?robusta\.dev$/,
   neubird: /^(www\.)?neubird\.ai$/,
+  checkly: /^(www\.)?checklyhq\.com$/,
   "trusted-advisor-security-hub": /(^|\.)amazon\.com$/,
 };
 
