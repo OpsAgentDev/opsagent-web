@@ -94,7 +94,7 @@ export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
     name: "AWS DevOps Agent",
-    title: "AWS DevOps Agent alternative for small teams · OpsAgent",
+    title: "AWS DevOps Agent vs OpsAgent: checks and pricing",
     description:
       "AWS DevOps Agent investigates incidents and bills per agent-second. OpsAgent checks your AWS account read-only every night for a flat monthly price.",
     asOf: "2026-11-24",
@@ -164,7 +164,7 @@ export const COMPARE: CompareEntry[] = [
   {
     slug: "cleric",
     name: "Cleric",
-    title: "Cleric alternative for small teams · OpsAgent",
+    title: "Cleric vs OpsAgent: AI SRE pricing and AWS checks",
     description:
       "Cleric investigates alerts and checks releases, priced in credits. OpsAgent checks your AWS account read-only every night for a flat monthly price.",
     asOf: "2026-11-24",
@@ -229,10 +229,10 @@ export const COMPARE: CompareEntry[] = [
   {
     slug: "trusted-advisor-security-hub",
     name: "AWS Trusted Advisor and Security Hub",
-    title: "Trusted Advisor and Security Hub, or OpsAgent",
+    title: "AWS Security Hub, Config and Trusted Advisor vs OpsAgent",
     heading: "OpsAgent, or doing it yourself with AWS Trusted Advisor and Security Hub",
     description:
-      "Doing it yourself with AWS Trusted Advisor and Security Hub: which checks AWS Support plans unlock, how each is priced, and where OpsAgent differs.",
+      "Doing it yourself with AWS Trusted Advisor, Security Hub and Config: which checks AWS Support plans unlock, how each is priced, and where OpsAgent differs.",
     asOf: "2026-11-24",
     rows: [
       {
@@ -311,7 +311,7 @@ export const COMPARE: CompareEntry[] = [
   },  {
     slug: "prowler",
     name: "Prowler",
-    title: "Prowler alternative for small teams · OpsAgent",
+    title: "Prowler vs OpsAgent: AWS scanning and pricing",
     description:
       "Prowler is open source and covers many clouds and compliance frameworks. OpsAgent is a hosted, read-only nightly AWS check with a next step per finding.",
     asOf: "2026-11-28",

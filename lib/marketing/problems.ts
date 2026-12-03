@@ -30,6 +30,8 @@ export type ProblemEntry = {
   cannot: string[];
   /** A free in-browser tool for the same problem, when there is one. */
   tool?: { href: string; label: string };
+  /** The comparison page that answers "what would I buy instead", when one fits. */
+  relatedCompare?: { slug: string; label: string };
 };
 
 const IAM = "https://docs.aws.amazon.com/IAM/latest/UserGuide";
@@ -47,6 +49,7 @@ const LOGS = "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-w
 export const PROBLEMS: ProblemEntry[] = [
   {
     slug: "old-iam-access-keys",
+    relatedCompare: { slug: "prowler", label: "OpsAgent vs Prowler" },
     short: "Old IAM access keys",
     title: "Find old and unused IAM access keys in AWS · OpsAgent",
     description: "List the IAM access keys in your AWS account that are old or never used, and rotate them safely. A free checker runs in your browser.",
@@ -86,6 +89,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "acm-certificate-expiring",
+    relatedCompare: { slug: "checkly", label: "OpsAgent vs Checkly" },
     short: "ACM certificate expiring",
     title: "ACM certificate expiring or renewal failed · OpsAgent",
     description: "Why an AWS ACM certificate does not renew, how to check its status and fix the DNS record, and how to get warned days before it expires.",
@@ -121,6 +125,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "security-group-open-to-the-world",
+    relatedCompare: { slug: "aikido", label: "OpsAgent vs Aikido Security" },
     short: "Open security group",
     title: "Security group open to 0.0.0.0/0: find and fix · OpsAgent",
     description: "Find AWS security groups that open SSH, RDP or a database port to the whole internet, and close them. A free checker runs in your browser.",
@@ -154,6 +159,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "public-s3-bucket",
+    relatedCompare: { slug: "ian-cloud", label: "OpsAgent vs IAN Cloud" },
     short: "Public S3 bucket",
     title: "Public S3 bucket: turn on block public access · OpsAgent",
     description: "Find S3 buckets that are public or have block public access off, and turn it on. Fix it with one command; nothing is read from your objects.",
@@ -187,6 +193,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "missing-aws-backups",
+    relatedCompare: { slug: "instadevops", label: "OpsAgent vs InstaDevOps" },
     short: "Missing AWS backups",
     title: "No AWS backups or failing backups: find gaps · OpsAgent",
     description: "Find EC2, EBS and RDS resources with no backup plan, failed backup jobs or one day of retention, and what to change. Read-only check.",
@@ -224,6 +231,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "cloudtrail-guardduty-off",
+    relatedCompare: { slug: "trusted-advisor-security-hub", label: "AWS Trusted Advisor and Security Hub vs OpsAgent" },
     short: "CloudTrail or GuardDuty off",
     title: "CloudTrail not logging or GuardDuty off · OpsAgent",
     description: "Check that an AWS CloudTrail trail is logging and GuardDuty is on in each region, and fix what is off. Read-only nightly check.",
@@ -259,6 +267,7 @@ export const PROBLEMS: ProblemEntry[] = [
   },
   {
     slug: "surprise-aws-bill",
+    relatedCompare: { slug: "datadog", label: "OpsAgent vs Datadog" },
     short: "Surprise AWS bill",
     title: "Surprise AWS bill: find the spike and idle spend · OpsAgent",
     description: "Find which AWS service jumped on your bill, and the volumes, IP addresses, load balancers and instances you pay for but do not use.",

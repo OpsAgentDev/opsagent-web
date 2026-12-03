@@ -34,6 +34,11 @@ export function ProblemView({ entry }: { entry: ProblemEntry }) {
         <p>{entry.find.text} <Source href={entry.find.sourceUrl} what="finding it" /></p>
         <Command text={entry.find.command} />
         {entry.tool && <p><a href={entry.tool.href}>{entry.tool.label}</a>. It runs in your browser and uploads nothing.</p>}
+        {entry.relatedCompare && (
+          <p>
+            Comparing what to buy instead: <a href={`/compare/${entry.relatedCompare.slug}`}>{entry.relatedCompare.label}</a>, every row dated and sourced.
+          </p>
+        )}
       </FeatureSection>
       <FeatureSection Icon={I.CheckIcon} title="Fix it">
         <ol>

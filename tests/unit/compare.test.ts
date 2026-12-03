@@ -101,6 +101,20 @@ describe.each(COMPARE)("compare page $slug", (entry) => {
     expect(entry.rows[0]!.opsagent).toContain("eleven deterministic checks");
   });
 
+  it("carries page JSON-LD: breadcrumb and the sourced-on date", () => {
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) =>
+      JSON.parse((m[1] ?? "").replaceAll("&quot;", '"')),
+    );
+    const graph = blocks.flatMap((b) => (b["@graph"] ? b["@graph"] : [b]));
+    const page = graph.find((n: { "@type": string }) => n["@type"] === "WebPage");
+    const crumbs = graph.find((n: { "@type": string }) => n["@type"] === "BreadcrumbList");
+    expect(page).toBeDefined();
+    expect(page.url).toBe(`https://opsagent.dev/compare/${entry.slug}`);
+    expect(page.dateModified).toBe(entry.asOf);
+    expect(crumbs.itemListElement).toHaveLength(2);
+    expect(crumbs.itemListElement[1].item).toBe(`https://opsagent.dev/compare/${entry.slug}`);
+  });
+
   it("carries Product JSON-LD with the live prices", () => {
     const m = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/);
     expect(m).not.toBeNull();

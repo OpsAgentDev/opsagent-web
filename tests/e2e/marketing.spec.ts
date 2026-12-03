@@ -235,7 +235,7 @@ test("AWS DevOps Agent comparison is sourced, dated and in the sitemap", async (
   await expect(page.locator("main")).toContainText("As of 24 November 2026");
   await expect(page.getByRole("heading", { name: "What OpsAgent does not do" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Get your ops teammate." })).toBeVisible();
-  await expect(page).toHaveTitle("AWS DevOps Agent alternative for small teams · OpsAgent");
+  await expect(page).toHaveTitle("AWS DevOps Agent vs OpsAgent: checks and pricing");
   expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain('"@type":"Product"');
   expect((await request.get("/compare/nope")).status()).toBe(404);
   expect(await (await request.get("/sitemap.xml")).text()).toContain("/compare/aws-devops-agent");
@@ -254,7 +254,7 @@ test("Cleric comparison is sourced, dated and in the sitemap and llms.txt", asyn
   await expect(page.getByRole("rowheader", { name: "Where Cleric fits better" })).toBeVisible();
   await expect(page.locator("main")).toContainText("As of 24 November 2026");
   await expect(page.getByRole("heading", { name: "What OpsAgent does not do" })).toBeVisible();
-  await expect(page).toHaveTitle("Cleric alternative for small teams · OpsAgent");
+  await expect(page).toHaveTitle("Cleric vs OpsAgent: AI SRE pricing and AWS checks");
   expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain('"@type":"Product"');
   expect(await (await request.get("/sitemap.xml")).text()).toContain("/compare/cleric");
   expect(await (await request.get("/llms.txt")).text()).toContain("https://opsagent.dev/compare/cleric");
@@ -273,7 +273,7 @@ test("Trusted Advisor and Security Hub comparison says which plan unlocks which 
   await expect(page.getByRole("link", { name: "Source for Price" })).toHaveAttribute("href", "https://aws.amazon.com/security-hub/pricing/");
   await expect(page.getByRole("rowheader", { name: "Where doing it yourself fits better" })).toBeVisible();
   await expect(page.locator("main")).toContainText("As of 24 November 2026");
-  await expect(page).toHaveTitle("Trusted Advisor and Security Hub, or OpsAgent");
+  await expect(page).toHaveTitle("AWS Security Hub, Config and Trusted Advisor vs OpsAgent");
   expect(await (await request.get("/sitemap.xml")).text()).toContain("/compare/trusted-advisor-security-hub");
   expect(await (await request.get("/llms.txt")).text()).toContain("https://opsagent.dev/compare/trusted-advisor-security-hub");
 });

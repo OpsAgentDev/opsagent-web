@@ -25,12 +25,41 @@ const productJsonLd = {
   })),
 };
 
+/**
+ * Page-level structured data: the page itself with its sourced-on date, and the breadcrumb.
+ * Kept separate from the Product block so the product markup stays identical on every page.
+ */
+const pageJsonLd = (entry: CompareEntry) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `https://opsagent.dev/compare/${entry.slug}#page`,
+      url: `https://opsagent.dev/compare/${entry.slug}`,
+      name: entry.title,
+      description: entry.description,
+      dateModified: entry.asOf,
+      isPartOf: { "@type": "WebSite", "@id": "https://opsagent.dev#website", url: "https://opsagent.dev", name: "OpsAgent" },
+      breadcrumb: { "@id": `https://opsagent.dev/compare/${entry.slug}#breadcrumb` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `https://opsagent.dev/compare/${entry.slug}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "OpsAgent", item: "https://opsagent.dev" },
+        { "@type": "ListItem", position: 2, name: `OpsAgent and ${entry.name}`, item: `https://opsagent.dev/compare/${entry.slug}` },
+      ],
+    },
+  ],
+});
+
 /** One comparison page, rendered from its data entry. */
 export function CompareView({ entry }: { entry: CompareEntry }) {
   const sources = [...new Set(entry.rows.map((r) => r.sourceUrl))];
   return (
     <FeaturePage slug={`compare-${entry.slug}`} kicker="Compare" title={entry.heading ?? `OpsAgent and ${entry.name}`} lead={entry.description}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd(entry)) }} />
       <p className="compare-asof">As of {longDate(entry.asOf)}. Every {entry.name} row links to the page it comes from.</p>
       <div className="compare-wrap">
         <table className="compare-table">
