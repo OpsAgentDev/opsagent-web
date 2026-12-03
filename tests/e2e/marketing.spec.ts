@@ -284,7 +284,7 @@ test("read-only AWS access guide is sourced and in the sitemap and llms.txt", as
   await expect(page.getByRole("heading", { level: 1, name: /verify a monitoring vendor/ })).toBeVisible();
   await expect(page.locator("main")).toContainText("AWS details read from the AWS docs on 3 December 2026");
   await expect(page.getByRole("link", { name: "AWS docs" }).first()).toHaveAttribute("href", /docs\.aws\.amazon\.com/);
-  await expect(page.getByRole("link", { name: "IAM trust policy checker" })).toHaveAttribute("href", "/tools/iam-trust-policy-check");
+  await expect(page.locator("main").getByRole("link", { name: "IAM trust policy checker" })).toHaveAttribute("href", "/tools/iam-trust-policy-check");
   expect(await (await request.get("/sitemap.xml")).text()).toContain("/docs/read-only-aws-access");
   expect(await (await request.get("/llms.txt")).text()).toContain("https://opsagent.dev/docs/read-only-aws-access");
 });
