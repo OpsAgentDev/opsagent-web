@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { generateMetadata, generateStaticParams } from "@/app/(marketing)/problems/[slug]/page";
 import { ProblemView } from "@/components/marketing/ProblemView";
+import { COMPARE } from "@/lib/marketing/compare";
 import { PROBLEMS } from "@/lib/marketing/problems";
 
 describe.each(PROBLEMS)("problem page $slug", (entry) => {
@@ -47,6 +48,16 @@ describe("problem routes", () => {
   it("only known slugs exist and an unknown slug is a 404", async () => {
     expect(generateStaticParams()).toEqual(PROBLEMS.map((p) => ({ slug: p.slug })));
     await expect(generateMetadata({ params: Promise.resolve({ slug: "nope" }) })).rejects.toThrow();
+  });
+
+  it("links the comparison that answers what to buy instead, and only to a page that exists", () => {
+    for (const p of PROBLEMS) {
+      if (!p.relatedCompare) continue;
+      expect(COMPARE.map((c) => c.slug)).toContain(p.relatedCompare.slug);
+      expect(renderToStaticMarkup(createElement(ProblemView, { entry: p }))).toContain(
+        `href="/compare/${p.relatedCompare.slug}"`,
+      );
+    }
   });
 
   it("finding wording matches the brain check thresholds quoted on the page", () => {
