@@ -229,10 +229,10 @@ export const COMPARE: CompareEntry[] = [
   {
     slug: "trusted-advisor-security-hub",
     name: "AWS Trusted Advisor and Security Hub",
-    title: "AWS Security Hub and Trusted Advisor vs OpsAgent",
+    title: "AWS Security Hub, Config and Trusted Advisor vs OpsAgent",
     heading: "OpsAgent, or doing it yourself with AWS Trusted Advisor and Security Hub",
     description:
-      "Doing it yourself with AWS Trusted Advisor and Security Hub: which checks AWS Support plans unlock, how each is priced, and where OpsAgent differs.",
+      "Doing it yourself with AWS Trusted Advisor, Security Hub and Config: which checks AWS Support plans unlock, how each is priced, and where OpsAgent differs.",
     asOf: "2026-11-24",
     rows: [
       {
