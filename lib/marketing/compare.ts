@@ -77,6 +77,9 @@ const IDV_HOME = "https://instadevops.com/";
 const AIK_HOME = "https://www.aikido.dev/";
 const AIK_PRICING = "https://www.aikido.dev/pricing";
 
+const ROB_HOME = "https://home.robusta.dev/";
+const ROB_PRICING = "https://home.robusta.dev/pricing";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -694,6 +697,70 @@ export const COMPARE: CompareEntry[] = [
       "It does not scan source code, dependencies, secrets, container images or infrastructure as code.",
       "It does not run pentests or protect developer devices.",
       "It does not open pull requests or fix anything you find.",
+    ],
+  },
+  {
+    slug: "robusta",
+    name: "Robusta",
+    title: "Robusta alternative for small teams · OpsAgent",
+    description:
+      "Robusta groups alerts and investigates incidents with an AI agent, on a quote. OpsAgent checks your AWS account read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Groups duplicate alerts into incidents, then investigates each one with an AI agent called Holmes: root cause, blast radius and fixes, escalating to a person only when it has to. It says it remembers what it learned, so the next incident starts from an answer.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Teams already running alerting and incident tools, including incident.io, PagerDuty, FireHydrant and Rootly, across Kubernetes, virtual machines and legacy monitoring.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Try it, or book a call and describe your infrastructure. It runs as SaaS, in your own VPC, or fully self-hosted with your own model key. Alerts arrive by webhook, HTTP API or MCP event.",
+        opsagent: SIGN_UP,
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "Price",
+        them: "A quote, after you tell it your team size and infrastructure. It describes charging once per incident rather than once per duplicate alert, and says its bill scales with unique problems. The $2.50 per investigation shown in its calculator is a benchmark for building your own AI SRE, not a list price.",
+        opsagent: PRICE,
+        sourceUrl: ROB_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "Read-only by default, enforced through IAM roles and RBAC. Write access for auto-remediation is opt-in only, and every query and conclusion is logged and replayable.",
+        opsagent: NO_CHANGES,
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "What it looks at",
+        them: "Whatever your tools send and whatever Holmes can reach: alert payloads, Kubernetes and OpenShift, cloud monitoring, Datadog, Prometheus, Loki, databases and ticketing, through native integrations, any MCP server or any HTTP API.",
+        opsagent: "The AWS account itself, through a read-only role: eleven deterministic checks on exposure, IAM, backups, certificates, logging, encryption, idle resources and cost.",
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "MCP is a first-class input and output: any MCP server can feed Holmes during an investigation, and any MCP event can open one.",
+        opsagent: AI_AGENTS,
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "Where Robusta fits better",
+        them: "When your problem is alert noise: too many alerts, too few people, and an incident that needs a root cause now. It also fits teams that must self-host the agent or bring their own model key.",
+        opsagent: "OpsAgent does not group alerts, investigate incidents or find a root cause. It runs its checks on a schedule and reports what it found.",
+        sourceUrl: ROB_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not group alerts, investigate incidents or find a root cause.",
+      "It does not ingest logs, metrics or traces, or replace alerting tools.",
+      "It cannot be self-hosted and does not take your own model key.",
     ],
   },
 ];
