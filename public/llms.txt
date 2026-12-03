@@ -18,6 +18,7 @@
 - [OpsAgent vs Better Stack](https://opsagent.dev/compare/better-stack): Nightly read-only AWS checks for a flat price vs observability and an AI SRE that reads your telemetry; sourced and dated.
 - [OpsAgent vs CloudThinker](https://opsagent.dev/compare/cloudthinker): Nightly read-only AWS checks for a flat price vs incident investigation across code, data and cost on credits; sourced and dated.
 - [OpsAgent vs InstaDevOps](https://opsagent.dev/compare/instadevops): Nightly read-only AWS checks from $99 vs a senior DevOps engineer on a $2,999 monthly retainer; sourced and dated.
+- [OpsAgent vs Aikido Security](https://opsagent.dev/compare/aikido): Nightly read-only AWS checks for a flat price vs code, dependency and cloud scanning with fix pull requests; sourced and dated.
 - [Find old and forgotten IAM access keys](https://opsagent.dev/problems/old-iam-access-keys): How to list old or never-used AWS access keys and rotate them safely; links the free credential report checker.
 - [ACM certificate expiring or renewal failed](https://opsagent.dev/problems/acm-certificate-expiring): Why ACM does not renew a certificate, how to check it and fix the DNS record.
 - [Security group open to the whole internet](https://opsagent.dev/problems/security-group-open-to-the-world): Find security groups open to 0.0.0.0/0 on admin ports and close them; links the free checker.

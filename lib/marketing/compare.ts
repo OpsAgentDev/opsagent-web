@@ -74,6 +74,9 @@ const CT_PRICING = "https://cloudthinker.io/pricing";
 
 const IDV_HOME = "https://instadevops.com/";
 
+const AIK_HOME = "https://www.aikido.dev/";
+const AIK_PRICING = "https://www.aikido.dev/pricing";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -627,6 +630,70 @@ export const COMPARE: CompareEntry[] = [
       "It does not provide an engineer, a retainer or any human delivery.",
       "It does not design, build or change infrastructure, pipelines or clusters.",
       "It does not take requests, queue work or hand over project work.",
+    ],
+  },
+  {
+    slug: "aikido",
+    name: "Aikido Security",
+    title: "Aikido Security alternative for small teams · OpsAgent",
+    description:
+      "Aikido Security scans code, dependencies and cloud configuration and opens fix pull requests. OpsAgent checks your AWS account read-only nightly.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Scans the code you build and the cloud it runs on: dependencies, static analysis, secrets, infrastructure as code, container images, virtual machines and cloud posture, plus pentesting and runtime and device protection. Its agents detect, fix, deploy and verify.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Developers, security teams and CISOs at companies that build software. It says it is trusted by 200,000 organisations.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Sign up and connect a repository, with no credit card. The free plan has no time limit, and it says scan results appear in about 32 seconds.",
+        opsagent: SIGN_UP,
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "Price",
+        them: "Developer is $0 free forever for 2 users, 10 repositories, 1 cloud account, 10 AI AutoFixes a month and a rescan every 3 days. Basic is $300 a month including 10 users, 100 repositories and 3 cloud accounts. Pro is $600 a month including 10 users, 200 repositories and 10 cloud accounts. Annual billing takes 10% off, and Advanced and Enterprise are quoted.",
+        opsagent: PRICE,
+        sourceUrl: AIK_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "It reads your repositories with read-only access and says it cannot and will not make changes to your codebase. Its agents fix through pull requests, and its own description of them adds a deploy step to staging and a verification step.",
+        opsagent: NO_CHANGES,
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "What it checks",
+        them: "Your code and the artefacts built from it, plus cloud configuration: dependency and CVE exposure, static analysis findings, committed secrets, infrastructure as code, container images, virtual machines and misconfigurations. It also runs pentests against running applications.",
+        opsagent: "Eleven deterministic checks against the running AWS account: public snapshots and buckets, open admin and database ports, root MFA, access keys, backups, certificates, logging, encryption, instance hardening, idle resources and IAM trust policies.",
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Its plan comparison lists MCP, and it publishes pages written for agents that explain what Aikido is and how its enterprise governance works.",
+        opsagent: AI_AGENTS,
+        sourceUrl: AIK_PRICING,
+      },
+      {
+        label: "Where Aikido Security fits better",
+        them: "When the risk is in the code: vulnerable dependencies, secrets in a repository, a code vulnerability, or a pentest you need for a security questionnaire. It also covers developer devices and runtime attack blocking.",
+        opsagent: "OpsAgent does not scan code, dependencies, secrets or container images, and it does not run pentests. It looks at the state of the AWS account and reports.",
+        sourceUrl: AIK_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not scan source code, dependencies, secrets, container images or infrastructure as code.",
+      "It does not run pentests or protect developer devices.",
+      "It does not open pull requests or fix anything you find.",
     ],
   },
 ];
