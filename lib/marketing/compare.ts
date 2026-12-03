@@ -52,6 +52,7 @@ const TA = `${SUPPORT_DOCS}/trusted-advisor.html`;
 const TA_REF = `${SUPPORT_DOCS}/trusted-advisor-check-reference.html`;
 const SH_DOC = "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html";
 const SH_PRICING = "https://aws.amazon.com/security-hub/pricing/";
+const CONFIG_DOC = "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html";
 const SH_CSPM_PRICING = "https://aws.amazon.com/security-hub/cspm/pricing/";
 
 const PROWLER_HOME = "https://prowler.com/";
@@ -61,6 +62,26 @@ const PROWLER_AUTH = `${PROWLER_DOCS}/user-guide/providers/aws/authentication.md
 const PROWLER_FIXER = `${PROWLER_DOCS}/user-guide/cli/tutorials/fixer.md`;
 const PROWLER_SCHEDULE = `${PROWLER_DOCS}/user-guide/tutorials/prowler-scan-scheduling.md`;
 const PROWLER_MCP = `${PROWLER_DOCS}/getting-started/products/prowler-mcp.md`;
+
+const IAN_HOME = "https://iancloud.ai/";
+const IAN_PRICING = "https://iancloud.ai/pricing";
+
+const BS_HOME = "https://betterstack.com/";
+const BS_PRICING = "https://betterstack.com/pricing";
+
+const CT_HOME = "https://cloudthinker.io/";
+const CT_PRICING = "https://cloudthinker.io/pricing";
+
+const IDV_HOME = "https://instadevops.com/";
+
+const AIK_HOME = "https://www.aikido.dev/";
+const AIK_PRICING = "https://www.aikido.dev/pricing";
+
+const ROB_HOME = "https://home.robusta.dev/";
+const ROB_PRICING = "https://home.robusta.dev/pricing";
+
+const NB_HOME = "https://neubird.ai/";
+const NB_PRICING = "https://neubird.ai/pricing";
 
 export const COMPARE: CompareEntry[] = [
   {
@@ -220,6 +241,12 @@ export const COMPARE: CompareEntry[] = [
         sourceUrl: SH_DOC,
       },
       {
+        label: "What AWS Config does",
+        them: "Records how your resources are configured and how they were configured in the past, so you can see what changed and when. Config rules evaluate those settings and flag a resource as noncompliant when it breaks a rule, continuously as resources are created, changed or deleted. Conformance packs bundle rules, and Config can remediate what it flags. It needs an S3 bucket, an SNS topic and a role to run.",
+        opsagent: "OpsAgent keeps no configuration history and does not evaluate rules you write. It reads the account at a point in time, checks it against eleven fixed checks, and reports what it found.",
+        sourceUrl: CONFIG_DOC,
+      },
+      {
         label: "Trusted Advisor checks on Basic or Developer Support",
         them: "With Basic Support or Developer Support, the console shows all Service limits checks and six more: Amazon EBS public snapshots, Amazon RDS public snapshots, Amazon S3 bucket permissions, MFA on the root account, security groups with specific ports unrestricted, and AWS STS global endpoint usage.",
         opsagent: "Eleven checks run nightly on each connected account whose read role is on the current template. They cover public snapshots and buckets, open admin and database ports, root MFA, access keys, backups, certificates, logging, encryption, instance hardening, idle resources, GPUs and IAM role trust policies.",
@@ -353,6 +380,454 @@ export const COMPARE: CompareEntry[] = [
       ...NOT_DO_BASE,
       "It does not assess your account against CIS, SOC 2, ISO 27001 or PCI DSS.",
       "It cannot be self-hosted; it is a hosted service.",
+    ],
+  },
+  {
+    slug: "ian-cloud",
+    name: "IAN Cloud",
+    title: "IAN Cloud alternative for small teams · OpsAgent",
+    description:
+      "IAN Cloud runs a five-agent DevOps team that acts on your cloud from $1,500 a month. OpsAgent checks AWS read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "A team of specialized AI agents that operates your cloud infrastructure: cost, security, incidents, deploys and resource ops. Five agents — cost, security, incident, deployment and resource ops — share context through its orchestration layer, Hermes.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "A mid-market platform team of 3 to 8 engineers, which its page says replaces 2 to 4 platform engineers of labour.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Install its Claude skill or CLI and bring your own AWS credentials for a read-only audit, with no signup. To let the agents act, you upgrade that role to its Operate tier.",
+        opsagent: SIGN_UP,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Price",
+        them: "The audit is free at $0 with no signup and no card. Platform starts at $1,500 a month, self-serve and usage-based, and Managed starts at $5,000 a month with a named engineer. It also says it charges 50% of what it saves you on cloud costs, and nothing when there are no savings.",
+        opsagent: PRICE,
+        sourceUrl: IAN_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "On its Operate tier, reversible changes run automatically while irreversible or out-of-policy actions wait at an approval gate; its Administer tier always requires explicit human approval. Every material action is appended to an immutable audit trail.",
+        opsagent: NO_CHANGES,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Clouds",
+        them: "AWS is live; Google Cloud, Azure and Kubernetes are described as on the roadmap.",
+        opsagent: AWS_ONLY,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "MCP-first: it is driven from Claude, Cursor, Claude Code or any MCP client, and its web app is for the audit trail and approvals rather than daily work.",
+        opsagent: AI_AGENTS,
+        sourceUrl: IAN_HOME,
+      },
+      {
+        label: "Where IAN Cloud fits better",
+        them: "When you want the work done, not only reported: it cleans up idle resources, remediates security exposure, triages incidents and runs deployments, under an approval gate and an audit trail.",
+        opsagent: "OpsAgent does not apply fixes, run deployments or triage incidents. It reports what it found and leaves the change to you.",
+        sourceUrl: IAN_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not apply fixes, remediate findings, run deployments or triage incidents.",
+      "It does not replace engineering labour or place a named engineer on your account.",
+      "It does not store your logs and metrics or page you when something breaks.",
+    ],
+  },
+  {
+    slug: "better-stack",
+    name: "Better Stack",
+    title: "Better Stack alternative for small teams · OpsAgent",
+    description:
+      "Better Stack stores logs, metrics and traces and runs an AI SRE over them. OpsAgent checks your AWS account read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "An observability platform: logs, metrics, traces, error tracking, uptime monitoring, status pages and on-call. Its pricing page describes a Slack-native AI SRE agent that investigates incidents using your logs, metrics, traces, errors and web events, with agentic root cause analysis and AI dashboards.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: BS_PRICING,
+      },
+      {
+        label: "Who it is for",
+        them: "Engineering teams that build and run software, from indie projects to public companies; a free tier covers personal projects, and its AI SRE is sold to teams already sending it telemetry.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: BS_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Sign up and start for free, then send logs, metrics and traces to it. Kubernetes or Docker clusters connect with eBPF and no code changes, and incident management runs from Slack.",
+        opsagent: SIGN_UP,
+        sourceUrl: BS_HOME,
+      },
+      {
+        label: "Price",
+        them: "The personal tier is $0 a month with 10 monitors, 1 status page, 100,000 exceptions, 5,000 session replays, 3 GB of logs and traces kept 3 days, and 30 GB of metrics. Responder is $29 per license per month billed annually, $34 billed monthly, with unlimited phone call and SMS alerts. Observability bundles start at $25 a month billed yearly for 40 GB each of traces, logs and metrics in Europe. The AI SRE is consumption-based, billed per model token at its published rates; Claude Sonnet 5.5 is listed at $2.20 input and $11.00 output per million tokens.",
+        opsagent: PRICE,
+        sourceUrl: BS_PRICING,
+      },
+      {
+        label: "What it watches",
+        them: "Telemetry you send it, plus websites and endpoints it probes: uptime checks up to every 30 seconds, heartbeats for scheduled jobs, and your logs, metrics, traces and web events.",
+        opsagent: "Your AWS account's configuration and state, through a read-only role: public snapshots and buckets, open ports, root MFA, access keys, backups, certificates, logging, encryption, idle resources and IAM trust policies.",
+        sourceUrl: BS_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "Its AI SRE can create GitHub pull requests from what it finds. Its AI engineer product, listed as coming soon, would take read-only SSH access to servers when you opt in.",
+        opsagent: NO_CHANGES,
+        sourceUrl: BS_PRICING,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Its observability is headless by design, with an API it says is built for Claude Code, Codex and OpenCode, and its logs and error tracking each list an MCP server.",
+        opsagent: AI_AGENTS,
+        sourceUrl: BS_HOME,
+      },
+      {
+        label: "Where Better Stack fits better",
+        them: "When the problem is in your own telemetry: reading logs and traces, catching exceptions, watching uptime and paging someone. It is where the incident shows up.",
+        opsagent: "OpsAgent does not collect logs, metrics or traces, does not watch uptime and does not page anyone. It reports on the AWS account itself and sends its own urgent alert for a critical finding.",
+        sourceUrl: BS_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not collect logs, metrics or traces, and it is not an observability platform.",
+      "It does not run uptime or endpoint monitoring, status pages or on-call schedules.",
+      "It does not investigate incidents or find a root cause in your telemetry.",
+    ],
+  },
+  {
+    slug: "cloudthinker",
+    name: "CloudThinker",
+    title: "CloudThinker alternative for small teams · OpsAgent",
+    description:
+      "CloudThinker investigates production incidents across code, data and cost. OpsAgent checks your AWS account read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Investigates issues across code, data, infrastructure and cost, shows the evidence, and proposes a fix that includes rollback steps. Specialist agents cover incidents, pull request review, security, cloud cost and routine tasks.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Engineering teams investigating production issues, from banks and fintechs to startups. Team and above include unlimited members.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: CT_PRICING,
+      },
+      {
+        label: "How you get it",
+        them: "Start free from its web app or book a demo, then connect your cloud, monitoring and ticketing tools. You can ask in Slack or Microsoft Teams, and a PagerDuty incident starts an investigation.",
+        opsagent: SIGN_UP,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Price",
+        them: "Free is $0 with 100 credits a day and 1 member. Team is $99 a month with 1,000 credits a month and unlimited members. Scale is $499 a month with 5,000 credits, SSO and SCIM, an audit log, your own model key and a 99.9% SLA. Enterprise is custom with self-hosting. Annual billing takes 20% off, and Team and Scale add pay-as-you-go against a monthly budget you set.",
+        opsagent: PRICE,
+        sourceUrl: CT_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "Read-only to start: agents begin with read-only access to the systems you connect, and you choose when to allow changes. Which changes need approval follows your policy, and the activity record shows what was proposed, approved, run and verified.",
+        opsagent: NO_CHANGES,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Clouds and tools",
+        them: "Connects AWS, Google Cloud, Azure, Kubernetes, GitHub and GitLab; Datadog, Prometheus, Grafana, New Relic and Dynatrace; and Jira, ServiceNow, Linear, PagerDuty, Slack and Microsoft Teams.",
+        opsagent: AWS_ONLY,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Work happens in Slack, Microsoft Teams and its web app, with a CLI for local tasks and BYOS to run file and shell work on your own machines.",
+        opsagent: AI_AGENTS,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Where CloudThinker fits better",
+        them: "When an incident has already happened and nobody can explain it: it pulls code, data, infrastructure and cost into one investigation, separates verified facts from hypotheses, and proposes a fix with rollback steps.",
+        opsagent: "OpsAgent does not investigate live incidents or find a root cause across code and data. It checks the account on a schedule and reports what it found.",
+        sourceUrl: CT_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not investigate live incidents, correlate code and data, or propose fixes.",
+      "It does not review pull requests, run agents on production or offer a CLI.",
+      "It does not run your routine operations tasks or automate them.",
+    ],
+  },
+  {
+    slug: "instadevops",
+    name: "InstaDevOps",
+    title: "InstaDevOps alternative for small teams · OpsAgent",
+    description:
+      "InstaDevOps is a senior DevOps engineer on a $2,999 monthly retainer. OpsAgent is software that checks your AWS account read-only every night, from $99.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "DevOps as a Service: a senior DevOps engineer on a monthly retainer who builds and runs your AWS infrastructure, Kubernetes and delivery pipelines, covering architecture, cost optimisation, CI/CD, Terraform, monitoring and security.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Teams of roughly 5 to 50 people that need production-grade cloud infrastructure and are not ready to hire a full platform team.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Book a free 15-minute call, agree the staffed support and maintenance scope, then queue requests. You can queue as many as you like and they are worked through one after another.",
+        opsagent: SIGN_UP,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Price",
+        them: "$2,999 a month for Startup with one active request, $4,999 a month for Business with two. No hourly billing and no long-term lock-in: you can pause or resume, and unused days carry over. Small scoped tasks have a target of around 48 hours once work starts.",
+        opsagent: PRICE,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "Its engineers change your infrastructure as the work: they set up clusters, write and change Terraform, and adjust the AWS environment you run on.",
+        opsagent: NO_CHANGES,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "What you get",
+        them: "Human delivery on AWS and cloud architecture, Kubernetes and containers, CI/CD and Terraform, and monitoring and security. Projects and website builds are separate engagements.",
+        opsagent: "Eleven deterministic checks on the AWS account, a morning briefing and a weekly report. The work of deciding and making a change stays with your team.",
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Work is requested through the service enquiry form, email or a call. The service is delivered by engineers, and its pages describe no agent or MCP interface.",
+        opsagent: AI_AGENTS,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Where InstaDevOps fits better",
+        them: "When you want a person to own the infrastructure work: designing it, changing it, and being accountable when a delivery pipeline or cluster needs rebuilding.",
+        opsagent: "OpsAgent does not design, change or own your infrastructure. It reports on the account and leaves every change to your team.",
+        sourceUrl: IDV_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not provide an engineer, a retainer or any human delivery.",
+      "It does not design, build or change infrastructure, pipelines or clusters.",
+      "It does not take requests, queue work or hand over project work.",
+    ],
+  },
+  {
+    slug: "aikido",
+    name: "Aikido Security",
+    title: "Aikido Security alternative for small teams · OpsAgent",
+    description:
+      "Aikido Security scans code, dependencies and cloud configuration and opens fix pull requests. OpsAgent checks your AWS account read-only nightly.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Scans the code you build and the cloud it runs on: dependencies, static analysis, secrets, infrastructure as code, container images, virtual machines and cloud posture, plus pentesting and runtime and device protection. Its agents detect, fix, deploy and verify.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Developers, security teams and CISOs at companies that build software. It says it is trusted by 200,000 organisations.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Sign up and connect a repository, with no credit card. The free plan has no time limit, and it says scan results appear in about 32 seconds.",
+        opsagent: SIGN_UP,
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "Price",
+        them: "Developer is $0 free forever for 2 users, 10 repositories, 1 cloud account, 10 AI AutoFixes a month and a rescan every 3 days. Basic is $300 a month including 10 users, 100 repositories and 3 cloud accounts. Pro is $600 a month including 10 users, 200 repositories and 10 cloud accounts. Annual billing takes 10% off, and Advanced and Enterprise are quoted.",
+        opsagent: PRICE,
+        sourceUrl: AIK_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "It reads your repositories with read-only access and says it cannot and will not make changes to your codebase. Its agents fix through pull requests, and its own description of them adds a deploy step to staging and a verification step.",
+        opsagent: NO_CHANGES,
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "What it checks",
+        them: "Your code and the artefacts built from it, plus cloud configuration: dependency and CVE exposure, static analysis findings, committed secrets, infrastructure as code, container images, virtual machines and misconfigurations. It also runs pentests against running applications.",
+        opsagent: "Eleven deterministic checks against the running AWS account: public snapshots and buckets, open admin and database ports, root MFA, access keys, backups, certificates, logging, encryption, instance hardening, idle resources and IAM trust policies.",
+        sourceUrl: AIK_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Its plan comparison lists MCP, and it publishes pages written for agents that explain what Aikido is and how its enterprise governance works.",
+        opsagent: AI_AGENTS,
+        sourceUrl: AIK_PRICING,
+      },
+      {
+        label: "Where Aikido Security fits better",
+        them: "When the risk is in the code: vulnerable dependencies, secrets in a repository, a code vulnerability, or a pentest you need for a security questionnaire. It also covers developer devices and runtime attack blocking.",
+        opsagent: "OpsAgent does not scan code, dependencies, secrets or container images, and it does not run pentests. It looks at the state of the AWS account and reports.",
+        sourceUrl: AIK_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not scan source code, dependencies, secrets, container images or infrastructure as code.",
+      "It does not run pentests or protect developer devices.",
+      "It does not open pull requests or fix anything you find.",
+    ],
+  },
+  {
+    slug: "robusta",
+    name: "Robusta",
+    title: "Robusta alternative for small teams · OpsAgent",
+    description:
+      "Robusta groups alerts and investigates incidents with an AI agent, on a quote. OpsAgent checks your AWS account read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Groups duplicate alerts into incidents, then investigates each one with an AI agent called Holmes: root cause, blast radius and fixes, escalating to a person only when it has to. It says it remembers what it learned, so the next incident starts from an answer.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Teams already running alerting and incident tools, including incident.io, PagerDuty, FireHydrant and Rootly, across Kubernetes, virtual machines and legacy monitoring.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Try it, or book a call and describe your infrastructure. It runs as SaaS, in your own VPC, or fully self-hosted with your own model key. Alerts arrive by webhook, HTTP API or MCP event.",
+        opsagent: SIGN_UP,
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "Price",
+        them: "A quote, after you tell it your team size and infrastructure. It describes charging once per incident rather than once per duplicate alert, and says its bill scales with unique problems. The $2.50 per investigation shown in its calculator is a benchmark for building your own AI SRE, not a list price.",
+        opsagent: PRICE,
+        sourceUrl: ROB_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "Read-only by default, enforced through IAM roles and RBAC. Write access for auto-remediation is opt-in only, and every query and conclusion is logged and replayable.",
+        opsagent: NO_CHANGES,
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "What it looks at",
+        them: "Whatever your tools send and whatever Holmes can reach: alert payloads, Kubernetes and OpenShift, cloud monitoring, Datadog, Prometheus, Loki, databases and ticketing, through native integrations, any MCP server or any HTTP API.",
+        opsagent: "The AWS account itself, through a read-only role: eleven deterministic checks on exposure, IAM, backups, certificates, logging, encryption, idle resources and cost.",
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "MCP is a first-class input and output: any MCP server can feed Holmes during an investigation, and any MCP event can open one.",
+        opsagent: AI_AGENTS,
+        sourceUrl: ROB_HOME,
+      },
+      {
+        label: "Where Robusta fits better",
+        them: "When your problem is alert noise: too many alerts, too few people, and an incident that needs a root cause now. It also fits teams that must self-host the agent or bring their own model key.",
+        opsagent: "OpsAgent does not group alerts, investigate incidents or find a root cause. It runs its checks on a schedule and reports what it found.",
+        sourceUrl: ROB_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not group alerts, investigate incidents or find a root cause.",
+      "It does not ingest logs, metrics or traces, or replace alerting tools.",
+      "It cannot be self-hosted and does not take your own model key.",
+    ],
+  },
+  {
+    slug: "neubird",
+    name: "NeuBird",
+    title: "NeuBird alternative for small teams · OpsAgent",
+    description:
+      "NeuBird investigates every alert with an AI SRE, sold in credits on enterprise plans. OpsAgent checks your AWS account read-only every night, from $99.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Investigates every alert across your stack, gives the root cause and a staged fix for an engineer to approve, and keeps operating between incidents. It says root cause lands in under five minutes at 94% accuracy, and that it groups and filters alerts before anyone is paged.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: NB_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Teams running production at scale, with enterprise pricing and unlimited users and projects. Its customers include banks, retailers and large software companies.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: NB_PRICING,
+      },
+      {
+        label: "How you get it",
+        them: "Book a demo or start a 14-day trial, then connect sources: it lists 50 or more integrations. It deploys as SaaS or inside your own VPC or VNET.",
+        opsagent: SIGN_UP,
+        sourceUrl: NB_PRICING,
+      },
+      {
+        label: "Price",
+        them: "Enterprise pricing, quoted. You buy credits for investigations rather than data: unlimited alerts are included in every plan, with no ingest or storage fees. Its examples put roughly 1,000 alerts a month at about 100 credits and 10,000 at about 1,000; triage is included and an investigation run costs one credit.",
+        opsagent: PRICE,
+        sourceUrl: NB_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "It starts read-only. Three policy gates govern anything more: Suggest observes and proposes, Recommend presents a root cause and a staged fix, and Act executes through your own tooling only after a person approves, with the approval on the audit trail.",
+        opsagent: NO_CHANGES,
+        sourceUrl: NB_HOME,
+      },
+      {
+        label: "What it looks at",
+        them: "Your telemetry where it already lives, through those integrations, and it keeps conclusions rather than your logs, metrics and traces.",
+        opsagent: "The AWS account itself, through a read-only role: eleven deterministic checks on exposure, IAM, backups, certificates, logging, encryption, idle resources and cost.",
+        sourceUrl: NB_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Its enterprise plan lists MCP access, and its own examples include a coding agent driving a read-only MCP session as one of the consumers of an investigation.",
+        opsagent: AI_AGENTS,
+        sourceUrl: NB_PRICING,
+      },
+      {
+        label: "Where NeuBird fits better",
+        them: "When production is large enough that alert volume itself is the problem, and you want a governed agent that can act after approval, with an audit trail your leadership can read.",
+        opsagent: "OpsAgent does not investigate incidents, act on production or keep an institutional memory of past failures. It runs its checks on a schedule and reports.",
+        sourceUrl: NB_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not investigate incidents or correlate telemetry to a root cause.",
+      "It does not act on production, with or without approval, or keep an incident memory.",
+      "It does not buy credits, quote enterprise plans or run in your own VPC.",
     ],
   },
 ];
