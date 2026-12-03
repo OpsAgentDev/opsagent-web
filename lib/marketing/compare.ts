@@ -72,6 +72,8 @@ const BS_PRICING = "https://betterstack.com/pricing";
 const CT_HOME = "https://cloudthinker.io/";
 const CT_PRICING = "https://cloudthinker.io/pricing";
 
+const IDV_HOME = "https://instadevops.com/";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -561,6 +563,70 @@ export const COMPARE: CompareEntry[] = [
       "It does not investigate live incidents, correlate code and data, or propose fixes.",
       "It does not review pull requests, run agents on production or offer a CLI.",
       "It does not run your routine operations tasks or automate them.",
+    ],
+  },
+  {
+    slug: "instadevops",
+    name: "InstaDevOps",
+    title: "InstaDevOps alternative for small teams · OpsAgent",
+    description:
+      "InstaDevOps is a senior DevOps engineer on a $2,999 monthly retainer. OpsAgent is software that checks your AWS account read-only every night, from $99.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "DevOps as a Service: a senior DevOps engineer on a monthly retainer who builds and runs your AWS infrastructure, Kubernetes and delivery pipelines, covering architecture, cost optimisation, CI/CD, Terraform, monitoring and security.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Teams of roughly 5 to 50 people that need production-grade cloud infrastructure and are not ready to hire a full platform team.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Book a free 15-minute call, agree the staffed support and maintenance scope, then queue requests. You can queue as many as you like and they are worked through one after another.",
+        opsagent: SIGN_UP,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Price",
+        them: "$2,999 a month for Startup with one active request, $4,999 a month for Business with two. No hourly billing and no long-term lock-in: you can pause or resume, and unused days carry over. Small scoped tasks have a target of around 48 hours once work starts.",
+        opsagent: PRICE,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "Its engineers change your infrastructure as the work: they set up clusters, write and change Terraform, and adjust the AWS environment you run on.",
+        opsagent: NO_CHANGES,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "What you get",
+        them: "Human delivery on AWS and cloud architecture, Kubernetes and containers, CI/CD and Terraform, and monitoring and security. Projects and website builds are separate engagements.",
+        opsagent: "Eleven deterministic checks on the AWS account, a morning briefing and a weekly report. The work of deciding and making a change stays with your team.",
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Work is requested through the service enquiry form, email or a call. The service is delivered by engineers, and its pages describe no agent or MCP interface.",
+        opsagent: AI_AGENTS,
+        sourceUrl: IDV_HOME,
+      },
+      {
+        label: "Where InstaDevOps fits better",
+        them: "When you want a person to own the infrastructure work: designing it, changing it, and being accountable when a delivery pipeline or cluster needs rebuilding.",
+        opsagent: "OpsAgent does not design, change or own your infrastructure. It reports on the account and leaves every change to your team.",
+        sourceUrl: IDV_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not provide an engineer, a retainer or any human delivery.",
+      "It does not design, build or change infrastructure, pipelines or clusters.",
+      "It does not take requests, queue work or hand over project work.",
     ],
   },
 ];
