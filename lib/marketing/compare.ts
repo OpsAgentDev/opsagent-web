@@ -86,6 +86,10 @@ const NB_PRICING = "https://neubird.ai/pricing";
 const CHK_HOME = "https://www.checklyhq.com/";
 const CHK_PRICING = "https://www.checklyhq.com/pricing/";
 
+const DD_PRICING = "https://www.datadoghq.com/pricing/";
+const DD_AWS = "https://docs.datadoghq.com/integrations/amazon_web_services/";
+const DD_MCP = "https://www.datadoghq.com/product/ai/mcp-server/";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -895,6 +899,71 @@ export const COMPARE: CompareEntry[] = [
       "It does not run uptime, synthetic or API checks against your site.",
       "It does not publish status pages or notify your customers.",
       "It does not monitor cron jobs or heartbeats, or analyse failing checks.",
+    ],
+  },
+  {
+    slug: "datadog",
+    name: "Datadog",
+    title: "Datadog for AWS monitoring, or OpsAgent",
+    heading: "OpsAgent, or Datadog for watching an AWS account",
+    description:
+      "Datadog monitors hosts from $15 a host a month and reads your cloud read-only. OpsAgent checks your AWS account read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "A monitoring and security platform: infrastructure metrics, logs, traces, application performance, cloud security, synthetic checks and incident tooling, with AI investigations from its Bits products. Its pricing page lists more than 1,000 integrations.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: DD_PRICING,
+      },
+      {
+        label: "Who it is for",
+        them: "Teams standardising monitoring across services and clouds, billed per host. Datadog prices infrastructure per host, with containers included in allotments rather than billed separately.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: DD_PRICING,
+      },
+      {
+        label: "How you get it",
+        them: "Start a free trial, connect each AWS account through a CloudFormation stack that creates an integration role, and install an Agent on hosts and functions where you want workload-level data.",
+        opsagent: SIGN_UP,
+        sourceUrl: DD_AWS,
+      },
+      {
+        label: "Price",
+        them: "Infrastructure Pro starts at $15 per host a month billed annually, $18 on demand; Enterprise is $23, or $27 on demand; DevSecOps Pro is $22. Basic is quoted. Its AI work runs on AI credits, from $500 for 500 credits a month, $1.30 per credit on demand, with an autonomous investigation listed at about 2.5 credits.",
+        opsagent: PRICE,
+        sourceUrl: DD_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "It collects resource information by making read-only API calls to your AWS account, and its docs say all AWS write actions run inside your own account through the role its CloudFormation stack creates, with no persistent write credentials held by Datadog. That role still carries a few write permissions the integration needs, such as log subscription filters and bucket notification settings.",
+        opsagent: NO_CHANGES,
+        sourceUrl: DD_AWS,
+      },
+      {
+        label: "What it watches",
+        them: "Telemetry: host and cloud metrics with 15 months of retention, logs, traces, application performance and security signals, for whatever you connect and instrument.",
+        opsagent: "The AWS account's configuration and state, through a read-only role: public snapshots and buckets, open ports, root MFA, access keys, backups, certificates, logging, encryption, idle resources and IAM trust policies.",
+        sourceUrl: DD_PRICING,
+      },
+      {
+        label: "Use from AI agents",
+        them: "It publishes an MCP server and a command line tool so assistants can query and act on Datadog data within your existing roles and audit trail.",
+        opsagent: AI_AGENTS,
+        sourceUrl: DD_MCP,
+      },
+      {
+        label: "Where Datadog fits better",
+        them: "When you need one place for metrics, logs, traces, dashboards and incident tooling across many services, or when you have already instrumented your workloads and want to keep that context.",
+        opsagent: "OpsAgent does not collect logs, metrics or traces, run dashboards or investigate incidents. It runs its checks on the account and reports what it found.",
+        sourceUrl: DD_PRICING,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not collect logs, metrics or traces, or host dashboards and traces.",
+      "It does not instrument workloads, install an agent or monitor hosts.",
+      "It does not investigate incidents or price per host.",
     ],
   },
 ];
