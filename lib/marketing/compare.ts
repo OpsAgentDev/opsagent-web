@@ -80,6 +80,9 @@ const AIK_PRICING = "https://www.aikido.dev/pricing";
 const ROB_HOME = "https://home.robusta.dev/";
 const ROB_PRICING = "https://home.robusta.dev/pricing";
 
+const NB_HOME = "https://neubird.ai/";
+const NB_PRICING = "https://neubird.ai/pricing";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -761,6 +764,70 @@ export const COMPARE: CompareEntry[] = [
       "It does not group alerts, investigate incidents or find a root cause.",
       "It does not ingest logs, metrics or traces, or replace alerting tools.",
       "It cannot be self-hosted and does not take your own model key.",
+    ],
+  },
+  {
+    slug: "neubird",
+    name: "NeuBird",
+    title: "NeuBird alternative for small teams · OpsAgent",
+    description:
+      "NeuBird investigates every alert with an AI SRE, sold in credits on enterprise plans. OpsAgent checks your AWS account read-only every night, from $99.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Investigates every alert across your stack, gives the root cause and a staged fix for an engineer to approve, and keeps operating between incidents. It says root cause lands in under five minutes at 94% accuracy, and that it groups and filters alerts before anyone is paged.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: NB_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Teams running production at scale, with enterprise pricing and unlimited users and projects. Its customers include banks, retailers and large software companies.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: NB_PRICING,
+      },
+      {
+        label: "How you get it",
+        them: "Book a demo or start a 14-day trial, then connect sources: it lists 50 or more integrations. It deploys as SaaS or inside your own VPC or VNET.",
+        opsagent: SIGN_UP,
+        sourceUrl: NB_PRICING,
+      },
+      {
+        label: "Price",
+        them: "Enterprise pricing, quoted. You buy credits for investigations rather than data: unlimited alerts are included in every plan, with no ingest or storage fees. Its examples put roughly 1,000 alerts a month at about 100 credits and 10,000 at about 1,000; triage is included and an investigation run costs one credit.",
+        opsagent: PRICE,
+        sourceUrl: NB_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "It starts read-only. Three policy gates govern anything more: Suggest observes and proposes, Recommend presents a root cause and a staged fix, and Act executes through your own tooling only after a person approves, with the approval on the audit trail.",
+        opsagent: NO_CHANGES,
+        sourceUrl: NB_HOME,
+      },
+      {
+        label: "What it looks at",
+        them: "Your telemetry where it already lives, through those integrations, and it keeps conclusions rather than your logs, metrics and traces.",
+        opsagent: "The AWS account itself, through a read-only role: eleven deterministic checks on exposure, IAM, backups, certificates, logging, encryption, idle resources and cost.",
+        sourceUrl: NB_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Its enterprise plan lists MCP access, and its own examples include a coding agent driving a read-only MCP session as one of the consumers of an investigation.",
+        opsagent: AI_AGENTS,
+        sourceUrl: NB_PRICING,
+      },
+      {
+        label: "Where NeuBird fits better",
+        them: "When production is large enough that alert volume itself is the problem, and you want a governed agent that can act after approval, with an audit trail your leadership can read.",
+        opsagent: "OpsAgent does not investigate incidents, act on production or keep an institutional memory of past failures. It runs its checks on a schedule and reports.",
+        sourceUrl: NB_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not investigate incidents or correlate telemetry to a root cause.",
+      "It does not act on production, with or without approval, or keep an incident memory.",
+      "It does not buy credits, quote enterprise plans or run in your own VPC.",
     ],
   },
 ];

@@ -26,6 +26,7 @@ const HOSTS: Record<string, RegExp> = {
   instadevops: /^(www\.)?instadevops\.com$/,
   aikido: /^(www\.)?aikido\.dev$/,
   robusta: /^(home\.)?robusta\.dev$/,
+  neubird: /^(www\.)?neubird\.ai$/,
   "trusted-advisor-security-hub": /(^|\.)amazon\.com$/,
 };
 
