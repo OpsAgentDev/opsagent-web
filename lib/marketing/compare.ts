@@ -52,6 +52,7 @@ const TA = `${SUPPORT_DOCS}/trusted-advisor.html`;
 const TA_REF = `${SUPPORT_DOCS}/trusted-advisor-check-reference.html`;
 const SH_DOC = "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html";
 const SH_PRICING = "https://aws.amazon.com/security-hub/pricing/";
+const CONFIG_DOC = "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html";
 const SH_CSPM_PRICING = "https://aws.amazon.com/security-hub/cspm/pricing/";
 
 const PROWLER_HOME = "https://prowler.com/";
@@ -221,6 +222,12 @@ export const COMPARE: CompareEntry[] = [
         them: "Security Hub CSPM runs checks against security standards, including AWS Foundational Security Best Practices, CIS, PCI DSS and NIST, and generates control findings. It also receives findings from services such as GuardDuty, Inspector and Macie, so you see them in one place.",
         opsagent: "OpsAgent runs its own eleven checks. It does not score your account against CIS, PCI DSS or NIST, and it does not take in other tools' findings.",
         sourceUrl: SH_DOC,
+      },
+      {
+        label: "What AWS Config does",
+        them: "Records how your resources are configured and how they were configured in the past, so you can see what changed and when. Config rules evaluate those settings and flag a resource as noncompliant when it breaks a rule, continuously as resources are created, changed or deleted. Conformance packs bundle rules, and Config can remediate what it flags. It needs an S3 bucket, an SNS topic and a role to run.",
+        opsagent: "OpsAgent keeps no configuration history and does not evaluate rules you write. It reads the account at a point in time, checks it against eleven fixed checks, and reports what it found.",
+        sourceUrl: CONFIG_DOC,
       },
       {
         label: "Trusted Advisor checks on Basic or Developer Support",
