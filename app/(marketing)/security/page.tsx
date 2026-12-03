@@ -17,7 +17,8 @@ export default function Security() {
           <h2>Read-only by design</h2>
           <p>
             You create the role yourself, from a template you can read before you create it. The role&apos;s trust
-            requires an ExternalId that is unique to your connection.
+            requires an ExternalId that is unique to your connection.{" "}
+            <Link href="/docs/read-only-aws-access">How to verify any vendor&apos;s role is really read-only</Link>.
           </p>
         </div>
       </section>
