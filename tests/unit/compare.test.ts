@@ -20,6 +20,11 @@ const HOSTS: Record<string, RegExp> = {
   "aws-devops-agent": /(^|\.)amazon\.com$/,
   cleric: /^(docs\.)?cleric\.ai$/,
   prowler: /^(docs\.)?prowler\.com$/,
+  "ian-cloud": /^(www\.)?iancloud\.ai$/,
+  "better-stack": /^(www\.)?betterstack\.com$/,
+  cloudthinker: /^(www\.)?cloudthinker\.io$/,
+  instadevops: /^(www\.)?instadevops\.com$/,
+  aikido: /^(www\.)?aikido\.dev$/,
   "trusted-advisor-security-hub": /(^|\.)amazon\.com$/,
 };
 
