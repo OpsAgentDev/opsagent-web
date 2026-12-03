@@ -4,13 +4,17 @@ import { DashboardSample } from "@/components/marketing/LandingVisuals";
 import { closingLine } from "@/lib/signups";
 import "./home.css";
 
+// sameAs names the profiles that are this organisation and no other one. The brand name is shared
+// with an unrelated project on GitHub, so without this our entity is ambiguous to a crawler.
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://opsagent.dev#organization",
   name: "OpsAgent",
   url: "https://opsagent.dev",
   logo: "https://opsagent.dev/icon.svg",
   description: "A read-only ops agent for your cloud.",
+  sameAs: ["https://github.com/OpsAgentDev"],
 };
 
 export default function Home() {
