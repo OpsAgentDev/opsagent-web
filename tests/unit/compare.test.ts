@@ -23,6 +23,7 @@ const HOSTS: Record<string, RegExp> = {
   "ian-cloud": /^(www\.)?iancloud\.ai$/,
   "better-stack": /^(www\.)?betterstack\.com$/,
   cloudthinker: /^(www\.)?cloudthinker\.io$/,
+  instadevops: /^(www\.)?instadevops\.com$/,
   "trusted-advisor-security-hub": /(^|\.)amazon\.com$/,
 };
 
