@@ -21,6 +21,7 @@ const HOSTS: Record<string, RegExp> = {
   cleric: /^(docs\.)?cleric\.ai$/,
   prowler: /^(docs\.)?prowler\.com$/,
   "ian-cloud": /^(www\.)?iancloud\.ai$/,
+  "better-stack": /^(www\.)?betterstack\.com$/,
   "trusted-advisor-security-hub": /(^|\.)amazon\.com$/,
 };
 

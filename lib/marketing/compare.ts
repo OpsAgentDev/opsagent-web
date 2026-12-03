@@ -65,6 +65,9 @@ const PROWLER_MCP = `${PROWLER_DOCS}/getting-started/products/prowler-mcp.md`;
 const IAN_HOME = "https://iancloud.ai/";
 const IAN_PRICING = "https://iancloud.ai/pricing";
 
+const BS_HOME = "https://betterstack.com/";
+const BS_PRICING = "https://betterstack.com/pricing";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -420,6 +423,70 @@ export const COMPARE: CompareEntry[] = [
       "It does not apply fixes, remediate findings, run deployments or triage incidents.",
       "It does not replace engineering labour or place a named engineer on your account.",
       "It does not store your logs and metrics or page you when something breaks.",
+    ],
+  },
+  {
+    slug: "better-stack",
+    name: "Better Stack",
+    title: "Better Stack alternative for small teams · OpsAgent",
+    description:
+      "Better Stack stores logs, metrics and traces and runs an AI SRE over them. OpsAgent checks your AWS account read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "An observability platform: logs, metrics, traces, error tracking, uptime monitoring, status pages and on-call. Its pricing page describes a Slack-native AI SRE agent that investigates incidents using your logs, metrics, traces, errors and web events, with agentic root cause analysis and AI dashboards.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: BS_PRICING,
+      },
+      {
+        label: "Who it is for",
+        them: "Engineering teams that build and run software, from indie projects to public companies; a free tier covers personal projects, and its AI SRE is sold to teams already sending it telemetry.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: BS_HOME,
+      },
+      {
+        label: "How you get it",
+        them: "Sign up and start for free, then send logs, metrics and traces to it. Kubernetes or Docker clusters connect with eBPF and no code changes, and incident management runs from Slack.",
+        opsagent: SIGN_UP,
+        sourceUrl: BS_HOME,
+      },
+      {
+        label: "Price",
+        them: "The personal tier is $0 a month with 10 monitors, 1 status page, 100,000 exceptions, 5,000 session replays, 3 GB of logs and traces kept 3 days, and 30 GB of metrics. Responder is $29 per license per month billed annually, $34 billed monthly, with unlimited phone call and SMS alerts. Observability bundles start at $25 a month billed yearly for 40 GB each of traces, logs and metrics in Europe. The AI SRE is consumption-based, billed per model token at its published rates; Claude Sonnet 5.5 is listed at $2.20 input and $11.00 output per million tokens.",
+        opsagent: PRICE,
+        sourceUrl: BS_PRICING,
+      },
+      {
+        label: "What it watches",
+        them: "Telemetry you send it, plus websites and endpoints it probes: uptime checks up to every 30 seconds, heartbeats for scheduled jobs, and your logs, metrics, traces and web events.",
+        opsagent: "Your AWS account's configuration and state, through a read-only role: public snapshots and buckets, open ports, root MFA, access keys, backups, certificates, logging, encryption, idle resources and IAM trust policies.",
+        sourceUrl: BS_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "Its AI SRE can create GitHub pull requests from what it finds. Its AI engineer product, listed as coming soon, would take read-only SSH access to servers when you opt in.",
+        opsagent: NO_CHANGES,
+        sourceUrl: BS_PRICING,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Its observability is headless by design, with an API it says is built for Claude Code, Codex and OpenCode, and its logs and error tracking each list an MCP server.",
+        opsagent: AI_AGENTS,
+        sourceUrl: BS_HOME,
+      },
+      {
+        label: "Where Better Stack fits better",
+        them: "When the problem is in your own telemetry: reading logs and traces, catching exceptions, watching uptime and paging someone. It is where the incident shows up.",
+        opsagent: "OpsAgent does not collect logs, metrics or traces, does not watch uptime and does not page anyone. It reports on the AWS account itself and sends its own urgent alert for a critical finding.",
+        sourceUrl: BS_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not collect logs, metrics or traces, and it is not an observability platform.",
+      "It does not run uptime or endpoint monitoring, status pages or on-call schedules.",
+      "It does not investigate incidents or find a root cause in your telemetry.",
     ],
   },
 ];
