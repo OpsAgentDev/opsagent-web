@@ -278,6 +278,17 @@ test("Trusted Advisor and Security Hub comparison says which plan unlocks which 
   expect(await (await request.get("/llms.txt")).text()).toContain("https://opsagent.dev/compare/trusted-advisor-security-hub");
 });
 
+test("read-only AWS access guide is sourced and in the sitemap and llms.txt", async ({ page, request }) => {
+  const res = await page.goto("/docs/read-only-aws-access");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: /verify a monitoring vendor/ })).toBeVisible();
+  await expect(page.locator("main")).toContainText("AWS details read from the AWS docs on 3 December 2026");
+  await expect(page.getByRole("link", { name: "AWS docs" }).first()).toHaveAttribute("href", /docs\.aws\.amazon\.com/);
+  await expect(page.locator("main").getByRole("link", { name: "IAM trust policy checker" })).toHaveAttribute("href", "/tools/iam-trust-policy-check");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/docs/read-only-aws-access");
+  expect(await (await request.get("/llms.txt")).text()).toContain("https://opsagent.dev/docs/read-only-aws-access");
+});
+
 test("sample report is labelled, anonymised, indexed and offers the trial", async ({ page, request }) => {
   const res = await page.goto("/sample-report");
   expect(res?.status()).toBe(200);

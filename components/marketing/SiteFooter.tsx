@@ -13,6 +13,7 @@ const TOOLS = [
   { href: "/tools/iam-trust-policy-check", label: "IAM trust policy checker" },
 ];
 const GUIDES = [
+  { href: "/docs/read-only-aws-access", label: "Read-only AWS access" },
   ...COMPARE.map((c) => ({ href: `/compare/${c.slug}`, label: `vs ${c.name}` })),
   ...PROBLEMS.map((p) => ({ href: `/problems/${p.slug}`, label: p.short })),
   ...TOOLS,
