@@ -69,6 +69,9 @@ const IAN_PRICING = "https://iancloud.ai/pricing";
 const BS_HOME = "https://betterstack.com/";
 const BS_PRICING = "https://betterstack.com/pricing";
 
+const CT_HOME = "https://cloudthinker.io/";
+const CT_PRICING = "https://cloudthinker.io/pricing";
+
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
@@ -494,6 +497,70 @@ export const COMPARE: CompareEntry[] = [
       "It does not collect logs, metrics or traces, and it is not an observability platform.",
       "It does not run uptime or endpoint monitoring, status pages or on-call schedules.",
       "It does not investigate incidents or find a root cause in your telemetry.",
+    ],
+  },
+  {
+    slug: "cloudthinker",
+    name: "CloudThinker",
+    title: "CloudThinker alternative for small teams · OpsAgent",
+    description:
+      "CloudThinker investigates production incidents across code, data and cost. OpsAgent checks your AWS account read-only every night for a flat price.",
+    asOf: "2026-12-03",
+    rows: [
+      {
+        label: "What it does",
+        them: "Investigates issues across code, data, infrastructure and cost, shows the evidence, and proposes a fix that includes rollback steps. Specialist agents cover incidents, pull request review, security, cloud cost and routine tasks.",
+        opsagent: WHAT_IT_DOES,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Who it is for",
+        them: "Engineering teams investigating production issues, from banks and fintechs to startups. Team and above include unlimited members.",
+        opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
+        sourceUrl: CT_PRICING,
+      },
+      {
+        label: "How you get it",
+        them: "Start free from its web app or book a demo, then connect your cloud, monitoring and ticketing tools. You can ask in Slack or Microsoft Teams, and a PagerDuty incident starts an investigation.",
+        opsagent: SIGN_UP,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Price",
+        them: "Free is $0 with 100 credits a day and 1 member. Team is $99 a month with 1,000 credits a month and unlimited members. Scale is $499 a month with 5,000 credits, SSO and SCIM, an audit log, your own model key and a 99.9% SLA. Enterprise is custom with self-hosting. Annual billing takes 20% off, and Team and Scale add pay-as-you-go against a monthly budget you set.",
+        opsagent: PRICE,
+        sourceUrl: CT_PRICING,
+      },
+      {
+        label: "Changes to your cloud",
+        them: "Read-only to start: agents begin with read-only access to the systems you connect, and you choose when to allow changes. Which changes need approval follows your policy, and the activity record shows what was proposed, approved, run and verified.",
+        opsagent: NO_CHANGES,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Clouds and tools",
+        them: "Connects AWS, Google Cloud, Azure, Kubernetes, GitHub and GitLab; Datadog, Prometheus, Grafana, New Relic and Dynatrace; and Jira, ServiceNow, Linear, PagerDuty, Slack and Microsoft Teams.",
+        opsagent: AWS_ONLY,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Use from AI agents",
+        them: "Work happens in Slack, Microsoft Teams and its web app, with a CLI for local tasks and BYOS to run file and shell work on your own machines.",
+        opsagent: AI_AGENTS,
+        sourceUrl: CT_HOME,
+      },
+      {
+        label: "Where CloudThinker fits better",
+        them: "When an incident has already happened and nobody can explain it: it pulls code, data, infrastructure and cost into one investigation, separates verified facts from hypotheses, and proposes a fix with rollback steps.",
+        opsagent: "OpsAgent does not investigate live incidents or find a root cause across code and data. It checks the account on a schedule and reports what it found.",
+        sourceUrl: CT_HOME,
+      },
+    ],
+    notDo: [
+      ...NOT_DO_BASE,
+      "It does not investigate live incidents, correlate code and data, or propose fixes.",
+      "It does not review pull requests, run agents on production or offer a CLI.",
+      "It does not run your routine operations tasks or automate them.",
     ],
   },
 ];
