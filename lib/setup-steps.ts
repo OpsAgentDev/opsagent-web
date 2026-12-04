@@ -5,7 +5,7 @@ export type Step = { id: StepId; state: StepState; optional: boolean };
 
 /** `null` means the read failed or has not loaded: that step stays open. */
 export type SetupInputs = {
-  billing: { enforced: boolean; status: string; trial_available?: boolean } | null;
+  billing: { enforced: boolean; status: string; trial_available?: boolean; billing_exempt?: boolean } | null;
   connections: number | null;
   scanned: boolean | null;
   delivery: boolean | null;
@@ -19,7 +19,7 @@ const NO_TRIAL = new Set(["none", "canceled", "trial_ended"]);
 export function setupSteps(i: SetupInputs): Step[] {
   const hasConnection = (i.connections ?? 0) > 0;
   const rows: { id: StepId; done: boolean; optional?: boolean }[] = [{ id: "org", done: true }];
-  if (i.billing?.enforced) rows.push({ id: "trial", done: !NO_TRIAL.has(i.billing.status) });
+  if (i.billing?.enforced) rows.push({ id: "trial", done: i.billing.billing_exempt === true || !NO_TRIAL.has(i.billing.status) });
   rows.push({ id: "aws", done: hasConnection });
   if (hasConnection) rows.push({ id: "scan", done: i.scanned === true }, { id: "delivery", done: i.delivery === true });
   if (!i.hasPasskey) rows.push({ id: "passkey", done: false, optional: true });

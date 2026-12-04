@@ -3,7 +3,7 @@ import { OrgLink } from "@/components/org-link";
 import { useEffect } from "react";
 import { ErrorNote } from "@/components/error-note";
 import { api, unwrap } from "@/lib/api/client";
-import { loadBilling } from "@/lib/billing";
+import { isExempt, loadBilling } from "@/lib/billing";
 import { isOwner, liveRecipients } from "@/lib/delivery";
 import { log } from "@/lib/log";
 import { useSetup } from "@/lib/org";
@@ -62,6 +62,7 @@ function Mark({ state }: { state: string }) {
 }
 
 const PLAN_COPY = { title: "Start a plan", why: "Connecting a cloud account needs a plan." };
+const EXEMPT_COPY = { title: "Billing is not required for this organisation", why: "No trial or card is needed to connect a cloud account." };
 
 /** The dashboard's setup checklist; renders nothing until every read settles and again once required steps are done. */
 export function SetupChecklist({ org, role, hasPasskey, onPasskeyAdded, skipped, onSkip }: {
@@ -86,7 +87,8 @@ export function SetupChecklist({ org, role, hasPasskey, onPasskeyAdded, skipped,
 
   const owner = isOwner(role);
   const noTrialLeft = data?.billing?.trial_available === false;
-  const copy = (id: StepId) => (id === "trial" && noTrialLeft ? PLAN_COPY : COPY[id]);
+  const exempt = isExempt(data?.billing);
+  const copy = (id: StepId) => (id !== "trial" ? COPY[id] : exempt ? EXEMPT_COPY : noTrialLeft ? PLAN_COPY : COPY[id]);
   function action(id: StepId) {
     const ask = (what: string) => <span className="muted">Ask an owner to {what}.</span>;
     switch (id) {

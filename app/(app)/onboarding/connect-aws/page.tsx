@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ErrorNote } from "@/components/error-note";
 import { isAwsConsoleUrl } from "@/lib/connection-status";
 import { api, unwrap, type CreatedConnection } from "@/lib/api/client";
-import { loadBilling } from "@/lib/billing";
+import { isExempt, loadBilling } from "@/lib/billing";
 import { useOrg } from "@/lib/org";
 import { orgHref } from "@/lib/org-path";
 import { useApi } from "@/lib/use-api";
@@ -20,10 +20,10 @@ export default function ConnectAws() {
   const [created, setCreated] = useState<Created | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const [busy, setBusy] = useState(false);
-  // Enforced and no plan yet: brain would refuse the connection (402), so start at Billing.
+  // Enforced and no plan yet: brain would refuse the connection (402), so start at Billing. An exempt organisation goes straight on.
   const { data: billing } = useApi(() => loadBilling(org.slug).catch(() => null), [org.slug]);
   const owner = org.role === "owner";
-  const needsPlan = billing?.enforced && billing.status === "none";
+  const needsPlan = billing?.enforced && billing.status === "none" && !isExempt(billing);
   useEffect(() => {
     if (needsPlan) router.replace(orgHref(org.slug, "/settings/billing"));
   }, [needsPlan, router]);
@@ -76,7 +76,7 @@ export default function ConnectAws() {
       ) : !created ? (
         <form className="stack" onSubmit={create}>
           <p>Name this account so you can tell it apart later, for example production. Next you create a read-only role in AWS; OpsAgent never gets keys to your account.</p>
-          <p className="muted">Each cloud account is billed on your plan. The trial covers one.</p>
+          {!isExempt(billing) && <p className="muted">Each cloud account is billed on your plan. The trial covers one.</p>}
           <p className="muted">Each full scan makes a small number of AWS Cost Explorer requests in your account, which AWS bills at about US$0.01 each. It also reads CloudWatch metrics (numbers only: CPU and request counts), billed at about US$0.01 per 1,000 metrics.</p>
           {FAKE_ENABLED && (
             <fieldset className="row">

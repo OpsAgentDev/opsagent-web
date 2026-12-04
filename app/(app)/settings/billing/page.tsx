@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { ErrorNote } from "@/components/error-note";
 import { TrialPanel } from "@/components/trial-panel";
 import { api, unwrap } from "@/lib/api/client";
-import { accountsLine, checkoutOffers, daysLeft, daysLeftText, goToStripe, hadSubscription, loadBilling, PAID_AT_ONCE, TIERS } from "@/lib/billing";
+import { accountsLine, checkoutOffers, daysLeft, daysLeftText, EXEMPT_LABEL, EXEMPT_NOTE, goToStripe, hadSubscription, isExempt, loadBilling, PAID_AT_ONCE, TIERS } from "@/lib/billing";
 import { useOrg } from "@/lib/org";
 import { useApi } from "@/lib/use-api";
 
@@ -51,7 +51,9 @@ function BillingPage() {
   const owner = org.role === "owner";
   const status = data?.status;
   const subscribed = status === "trialing" || status === "active" || status === "past_due" || status === "paused";
-  const noPlan = status === "none" || status === "trial_ended" || status === "canceled";
+  // An exempt organisation is in good standing: no plan to start, so no trial copy and no plan picker.
+  const exempt = isExempt(data);
+  const noPlan = !exempt && (status === "none" || status === "trial_ended" || status === "canceled");
   const days = daysLeft(data?.trial_ends_at) ?? 0;
   const tier = data?.tier ? TIERS[data.tier] : undefined;
   const cancelled = !!data?.cancel_at_period_end;
@@ -67,6 +69,12 @@ function BillingPage() {
       {waiting && <p className="muted" role="status">Confirming your plan…</p>}
       {data && (
         <section className="stack">
+          {exempt && (
+            <>
+              <p><span className="badge sev-info">{EXEMPT_LABEL}</span></p>
+              <p className="muted">{EXEMPT_NOTE}</p>
+            </>
+          )}
           {status === "trialing" && !cancelled && <p>Trial: {daysLeftText(days)}</p>}
           {cancelled && lastDay && (
             <p>
@@ -84,7 +92,7 @@ function BillingPage() {
           )}
           {!owner && <p className="muted">{noPlan ? "Only an owner can start a plan." : "Only an owner can change the plan."}</p>}
           {owner && noPlan && <TrialPanel available={status === "none" && data.trial_available !== false} />}
-          {owner && !subscribed && (
+          {owner && !subscribed && !exempt && (
             <>
               <div className="row">
                 {checkoutOffers(data).map((o, i) => (
