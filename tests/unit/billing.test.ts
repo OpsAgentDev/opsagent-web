@@ -106,4 +106,7 @@ test("the plan line says Billing exempt when exempt with no plan, and the plan o
   expect(planLine({ status: "none", tier: null, billing_exempt: false })).toBe("No plan");
   expect(planLine({ status: "none", tier: null })).toBe("No plan");
   expect(planLine({ status: "active", tier: "team", billing_exempt: true })).toBe("Team");
+  expect(planLine({ status: "canceled", tier: null, billing_exempt: true })).toBe(EXEMPT_LABEL);
+  expect(planLine({ status: "trial_ended", tier: "team", billing_exempt: true })).toBe(EXEMPT_LABEL);
+  expect(planLine({ status: "canceled", tier: null, billing_exempt: false })).toBe("No plan");
 });

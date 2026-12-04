@@ -39,7 +39,8 @@ export const daysLeftText = (days: number) => (days === 0 ? "last day" : `${days
 /** The plan line under the organisation's name; null when billing isn't set up or isn't read yet. */
 export function planLine(b: (Pick<Billing, "status" | "tier" | "trial_ends_at"> & Partial<Pick<Billing, "cancel_at_period_end" | "billing_exempt">>) | null | undefined, now = Date.now()): string | null {
   if (!b) return null;
-  if (isExempt(b) && b.status === "none") return EXEMPT_LABEL;
+  // No running plan (never subscribed, canceled, trial over): an exempt organisation is not "No plan", it is exempt.
+  if (isExempt(b) && (b.status === "none" || b.status === "canceled" || b.status === "trial_ended")) return EXEMPT_LABEL;
   switch (b.status) {
     case "trialing": {
       // A cancelled trial won't carry on, so it shows its last day rather than a countdown.
