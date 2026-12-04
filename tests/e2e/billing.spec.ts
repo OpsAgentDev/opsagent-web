@@ -164,3 +164,45 @@ test("a cancelled organisation still reaches its invoices, and can buy any plan 
   await expect(main.getByRole("button", { name: "Start free trial" })).toHaveCount(0);
   await expect(main.getByText("14-day free trial on the Team plan")).toHaveCount(0);
 });
+
+// Billing-exempt organisations (brain #181, spec billing.md items 19 to 23): the response is stubbed, so this needs no brain change.
+const exemptBilling = { status: "none", enforced: true, over_limit: false, quantity: 0, trial_available: true, cancel_at_period_end: false, billing_exempt: true };
+const stubBilling = (page: Page, json: object) => page.route("**/v1/orgs/*/billing", (r) => r.fulfill({ json }));
+
+test("an exempt organisation sees a Billing exempt label instead of the plan picker", async ({ page, request }) => {
+  await signUp(page, request);
+  await stubBilling(page, exemptBilling);
+  await page.goto("/settings/billing");
+  const main = page.locator("main");
+  await expect(main.getByText("Billing exempt")).toBeVisible();
+  await expect(main.getByText("Billing is not required for this organisation.")).toBeVisible();
+  await expect(main.getByRole("button")).toHaveCount(0);
+  await expect(main.getByText("14-day free trial on the Team plan")).toHaveCount(0);
+  await page.goto("/dashboard");
+  await expect(page.getByText("Start your free trial to turn on checks.")).toHaveCount(0);
+  await expect(page.getByText("OpsAgent is paused.")).toHaveCount(0);
+});
+
+test("an exempt organisation's checklist has no trial step to start, and Connect AWS opens without Billing", async ({ page, request }) => {
+  await signUp(page, request);
+  await stubBilling(page, exemptBilling);
+  await page.goto("/dashboard");
+  const checklist = page.getByRole("list", { name: "Setup" });
+  const row = checklist.getByRole("listitem").filter({ hasText: "Billing is not required for this organisation" });
+  await expect(row).toHaveAttribute("data-state", "done");
+  await expect(page.getByRole("link", { name: "Start free trial" })).toHaveCount(0);
+  await expect(checklist.getByRole("listitem").filter({ hasText: "Connect a cloud account" })).toHaveAttribute("data-state", "current");
+  await page.goto("/onboarding/connect-aws");
+  await expect(page.getByRole("heading", { name: "Connect an AWS account" })).toBeVisible();
+  await expect(page).toHaveURL(/\/onboarding\/connect-aws$/);
+  await expect(page.getByText("The trial covers one.")).toHaveCount(0);
+});
+
+test("without billing_exempt in the response (brain not yet deployed) the trial is still required", async ({ page, request }) => {
+  await signUp(page, request);
+  await stubBilling(page, { status: "none", enforced: true, over_limit: false, quantity: 0 });
+  await page.goto("/dashboard");
+  await expect(page.getByText("Start your free trial to turn on checks.")).toBeVisible();
+  await page.goto("/onboarding/connect-aws");
+  await expect(page).toHaveURL(/\/settings\/billing$/);
+});
