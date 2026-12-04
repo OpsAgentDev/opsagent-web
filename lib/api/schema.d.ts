@@ -1396,6 +1396,11 @@ export interface components {
             url: string;
         };
         BillingOut: {
+            /**
+             * @description Staff marked the organisation billing-exempt: it is in good standing with no trial or
+             *     card. Only staff change it.
+             */
+            billing_exempt: boolean;
             /** @description Cancelled: runs to the period or trial end, then stops. */
             cancel_at_period_end: boolean;
             /** Format: date-time */
