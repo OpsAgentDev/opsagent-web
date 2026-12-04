@@ -13,6 +13,13 @@ export async function loadBilling(org: string): Promise<Billing | null> {
   }
 }
 
+/** Staff marked the organisation billing-exempt: in good standing with no trial or card. Absent (an older brain) counts as false. */
+export const isExempt = (b: { billing_exempt?: boolean } | null | undefined): boolean => b?.billing_exempt === true;
+
+/** The Billing page's note for an exempt organisation. */
+export const EXEMPT_LABEL = "Billing exempt";
+export const EXEMPT_NOTE = "Billing is not required for this organisation. There is no trial, card or plan limit.";
+
 export const TIERS: Record<string, string> = { starter: "Starter", team: "Team", scale: "Scale" };
 
 /** The Billing line for what is billed; `connected` is how many cloud accounts ever connected (unknown: the count alone). */
@@ -30,8 +37,9 @@ export function daysLeft(iso: string | null | undefined, now = Date.now()): numb
 export const daysLeftText = (days: number) => (days === 0 ? "last day" : `${days} ${days === 1 ? "day" : "days"} left`);
 
 /** The plan line under the organisation's name; null when billing isn't set up or isn't read yet. */
-export function planLine(b: (Pick<Billing, "status" | "tier" | "trial_ends_at"> & Partial<Pick<Billing, "cancel_at_period_end">>) | null | undefined, now = Date.now()): string | null {
+export function planLine(b: (Pick<Billing, "status" | "tier" | "trial_ends_at"> & Partial<Pick<Billing, "cancel_at_period_end" | "billing_exempt">>) | null | undefined, now = Date.now()): string | null {
   if (!b) return null;
+  if (isExempt(b) && b.status === "none") return EXEMPT_LABEL;
   switch (b.status) {
     case "trialing": {
       // A cancelled trial won't carry on, so it shows its last day rather than a countdown.

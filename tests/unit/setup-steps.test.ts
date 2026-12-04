@@ -28,6 +28,22 @@ describe("setupSteps", () => {
     }
   });
 
+  it("marks the trial step done for an exempt organisation, so Connect a cloud account is current", () => {
+    const exempt = { enforced: true, status: "none", billing_exempt: true };
+    expect(find({ billing: exempt }, "trial")?.state).toBe("done");
+    expect(find({ billing: exempt }, "aws")?.state).toBe("current");
+    expect(find({ billing: { ...exempt, status: "trial_ended" } }, "trial")?.state).toBe("done");
+  });
+
+  it("keeps the trial step open when billing_exempt is false or absent", () => {
+    expect(find({ billing: { enforced: true, status: "none", billing_exempt: false } }, "trial")?.state).toBe("current");
+    expect(find({ billing: { enforced: true, status: "none" } }, "trial")?.state).toBe("current");
+  });
+
+  it("shows no trial step for an exempt organisation when billing is not enforced", () => {
+    expect(find({ billing: { enforced: false, status: "none", billing_exempt: true } }, "trial")).toBeUndefined();
+  });
+
   it("makes aws current when there are no connections", () => {
     expect(find({ connections: 0 }, "aws")?.state).toBe("current");
   });
