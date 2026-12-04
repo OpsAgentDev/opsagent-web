@@ -191,7 +191,7 @@ test("an exempt organisation's checklist has no trial step to start, and Connect
   const row = checklist.getByRole("listitem").filter({ hasText: "Billing is not required for this organisation" });
   await expect(row).toHaveAttribute("data-state", "done");
   await expect(page.getByRole("link", { name: "Start free trial" })).toHaveCount(0);
-  await expect(checklist.getByRole("listitem").filter({ hasText: "Connect a cloud account" })).toHaveAttribute("data-state", "current");
+  await expect(checklist.getByRole("listitem").filter({ hasText: /^Connect a cloud account/ })).toHaveAttribute("data-state", "current");
   await page.goto("/onboarding/connect-aws");
   await expect(page.getByRole("heading", { name: "Connect an AWS account" })).toBeVisible();
   await expect(page).toHaveURL(/\/onboarding\/connect-aws$/);
