@@ -20,7 +20,7 @@ const TEMPLATE = "https://github.com/OpsAgentDev/aws-read-only-checks/blob/main/
 export const metadata: Metadata = {
   title: "Read-only AWS access: verify a vendor's IAM role · OpsAgent",
   description:
-    "How to check that a monitoring vendor's cross-account role is really read-only: read the trust and permission policies, test them, and see what the role actually did.",
+    "How to check a monitoring vendor's cross-account role is really read-only: read its trust and permission policies, test them, and see what it did.",
 };
 
 const articleJsonLd = {
