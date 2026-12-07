@@ -137,8 +137,8 @@ describe.each(COMPARE)("compare page $slug", (entry) => {
 });
 
 describe("sourced facts that were checked on 2026-11-24", () => {
-  it("AWS DevOps Agent: the fact-check corrections stay", () => {
-    expect(row(entryOf("aws-devops-agent"), "Price").them).toContain("Connected AWS services, such as CloudWatch Logs Insights queries, bill separately.");
+  it("AWS DevOps Agent: the fact-check corrections stay (re-checked 2026-12-07)", () => {
+    expect(row(entryOf("aws-devops-agent"), "Price").them).toContain("Code change risk analysis is free until February 2, 2027, then US$0.0036 per agent-second.");
   });
 
   it("Cleric: list prices, credit rates and the write-access wording match its pages", () => {
@@ -155,9 +155,9 @@ describe("sourced facts that were checked on 2026-11-24", () => {
     expect(price.them).toContain("new work pauses until the next credit release, unless you buy more credits or turn on overage.");
   });
 
-  it("Prowler: price, access and fixer wording match its pages (checked 2026-11-28)", () => {
+  it("Prowler: price, access and fixer wording match its pages (checked 2026-12-07)", () => {
     const e = entryOf("prowler");
-    expect(e.asOf).toBe("2026-11-28");
+    expect(e.asOf).toBe("2026-12-07");
     const price = row(e, "Price");
     for (const t of ["$99 per cloud account per month", "$79 billed annually", "7 days"]) expect(price.them).toContain(t);
     expect(price.sourceUrl).toBe("https://prowler.com/pricing");
