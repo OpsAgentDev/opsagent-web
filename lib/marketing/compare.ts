@@ -872,7 +872,7 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Changes to your cloud",
-        them: "It installs nothing in your infrastructure and tests from outside, the way a customer would. Through its MCP server, compatible clients ask before any write to your monitoring configuration runs.",
+        them: "Its checks run from its own locations worldwide, with no infrastructure to manage. Through its MCP server, compatible clients ask before any write to your monitoring configuration runs.",
         opsagent: NO_CHANGES,
         sourceUrl: CHK_HOME,
       },
