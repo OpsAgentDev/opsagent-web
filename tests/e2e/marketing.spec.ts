@@ -217,15 +217,15 @@ test("Features dropdown opens on hover and closes when the pointer leaves", asyn
 test("footer links to every public page", async ({ page }) => {
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
-  for (const [name, href] of [...NAV, ["Privacy", "/privacy"], ["Terms", "/terms"], ["Status", "/status"], ["vs AWS DevOps Agent", "/compare/aws-devops-agent"], ["Sample report", "/sample-report"]] as [string, string][]) {
+  for (const [name, href] of [...NAV, ["Privacy", "/privacy"], ["Terms", "/terms"], ["Status", "/status"], ["vs AWS Ops Agent", "/compare/aws-devops-agent"], ["Sample report", "/sample-report"]] as [string, string][]) {
     await expect(footer.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
 });
 
-test("AWS DevOps Agent comparison is sourced, dated and in the sitemap", async ({ page, request }) => {
+test("AWS Ops Agent comparison is sourced, dated and in the sitemap", async ({ page, request }) => {
   const res = await page.goto("/compare/aws-devops-agent");
   expect(res?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: "OpsAgent and AWS DevOps Agent" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "OpsAgent and AWS Ops Agent (formerly DevOps Agent)" })).toBeVisible();
   await expect(page.getByRole("table")).toContainText("US$0.0083 per agent-second");
   await expect(page.getByRole("table")).toContainText("Starter US$99, Team US$299, Scale US$599");
   await expect(page.getByRole("table")).toContainText("bill separately");
@@ -235,7 +235,7 @@ test("AWS DevOps Agent comparison is sourced, dated and in the sitemap", async (
   await expect(page.locator("main")).toContainText("As of 24 November 2026");
   await expect(page.getByRole("heading", { name: "What OpsAgent does not do" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Get your ops teammate." })).toBeVisible();
-  await expect(page).toHaveTitle("AWS DevOps Agent vs OpsAgent: checks and pricing");
+  await expect(page).toHaveTitle("AWS Ops Agent (formerly DevOps Agent) vs OpsAgent pricing");
   expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain('"@type":"Product"');
   expect((await request.get("/compare/nope")).status()).toBe(404);
   expect(await (await request.get("/sitemap.xml")).text()).toContain("/compare/aws-devops-agent");

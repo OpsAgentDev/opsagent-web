@@ -93,10 +93,11 @@ const DD_MCP = "https://www.datadoghq.com/product/ai/mcp-server/";
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
-    name: "AWS DevOps Agent",
-    title: "AWS DevOps Agent vs OpsAgent: checks and pricing",
+    name: "AWS Ops Agent",
+    heading: "OpsAgent and AWS Ops Agent (formerly DevOps Agent)",
+    title: "AWS Ops Agent (formerly DevOps Agent) vs OpsAgent pricing",
     description:
-      "AWS DevOps Agent investigates incidents and bills per agent-second. OpsAgent checks your AWS account read-only every night for a flat monthly price.",
+      "AWS Ops Agent (formerly DevOps Agent) investigates incidents, billed per agent-second. OpsAgent checks your AWS account read-only nightly at a flat price.",
     asOf: "2026-12-07",
     rows: [
       {
