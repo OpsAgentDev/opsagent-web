@@ -93,11 +93,12 @@ const DD_MCP = "https://www.datadoghq.com/product/ai/mcp-server/";
 export const COMPARE: CompareEntry[] = [
   {
     slug: "aws-devops-agent",
-    name: "AWS DevOps Agent",
-    title: "AWS DevOps Agent vs OpsAgent: checks and pricing",
+    name: "AWS Ops Agent",
+    heading: "OpsAgent and AWS Ops Agent (formerly DevOps Agent)",
+    title: "AWS Ops Agent (formerly DevOps Agent) vs OpsAgent pricing",
     description:
-      "AWS DevOps Agent investigates incidents and bills per agent-second. OpsAgent checks your AWS account read-only every night for a flat monthly price.",
-    asOf: "2026-11-24",
+      "AWS Ops Agent (formerly DevOps Agent) investigates incidents, billed per agent-second. OpsAgent checks your AWS account read-only nightly at a flat price.",
+    asOf: "2026-12-07",
     rows: [
       {
         label: "What it does",
@@ -107,19 +108,19 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Who it is for",
-        them: "AWS describes an always-available teammate that spans software change and operations across AWS, multicloud and on-prem environments. Administrators set it up; on-call engineers or SREs work with it in its web app.",
+        them: "AWS describes AWS Ops Agent (formerly AWS DevOps Agent) as an AI-powered, always-available agent that spans code change risk analysis and production operations across AWS, multicloud and on-premises environments. Administrators set it up; operations teams work with it in its web app.",
         opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
-        sourceUrl: FAQS,
+        sourceUrl: ABOUT,
       },
       {
         label: "How you get it",
-        them: "You need an AWS account. An administrator sets it up in the AWS Management Console by creating an Agent Space that defines what the agent can reach.",
+        them: "Administrators use the AWS Management Console to create and manage Agent Spaces, which define what the agent can access and investigate, and to set up integrations and access controls.",
         opsagent: SIGN_UP,
-        sourceUrl: FAQS,
+        sourceUrl: ABOUT,
       },
       {
         label: "Price",
-        them: "Pay as you go at US$0.0083 per agent-second, billed for investigations, evaluations and on-demand tasks, with no upfront commitment. AWS lists a free trial and monthly credits for some AWS Support plans. Connected AWS services, such as CloudWatch Logs Insights queries, bill separately. See AWS's pricing page for the current terms.",
+        them: "Pay as you go at US$0.0083 per agent-second, billed for investigations, evaluations and on-demand tasks, with no upfront commitment. AWS lists a free trial and monthly credits for some AWS Support plans. Code change risk analysis is free until February 2, 2027, then US$0.0036 per agent-second. See AWS's pricing page for the current terms.",
         opsagent: PRICE,
         sourceUrl: PRICING,
       },
@@ -136,10 +137,10 @@ export const COMPARE: CompareEntry[] = [
         sourceUrl: ACTIONS,
       },
       {
-        label: "Security reviews",
-        them: "AWS calls DevOps Agent and AWS Security Agent different but complementary: Security Agent covers threat modeling, penetration testing and security reviews.",
-        opsagent: "Checks your running account for exposure, IAM hygiene, backups, certificates, logging and cost.",
-        sourceUrl: FAQS,
+        label: "Code change review",
+        them: "Reviews code changes for production risks before they are deployed: policy compliance, dependency impacts and access controls, with results in pull requests, coding agent IDEs and CI/CD pipelines.",
+        opsagent: "Checks your running account for exposure, IAM hygiene, backups, certificates, logging and cost. It does not review code.",
+        sourceUrl: ABOUT,
       },
       {
         label: "Use from AI agents",
@@ -148,7 +149,7 @@ export const COMPARE: CompareEntry[] = [
         sourceUrl: ABOUT,
       },
       {
-        label: "Where AWS DevOps Agent fits better",
+        label: "Where AWS Ops Agent fits better",
         them: "When something is broken now. It works across tools such as CloudWatch, Datadog, GitHub, PagerDuty and Slack to investigate the incident and propose mitigation steps.",
         opsagent: "OpsAgent does not investigate live incidents or read your logs and traces to find a root cause.",
         sourceUrl: ABOUT,
@@ -314,11 +315,11 @@ export const COMPARE: CompareEntry[] = [
     title: "Prowler vs OpsAgent: AWS scanning and pricing",
     description:
       "Prowler is open source and covers many clouds and compliance frameworks. OpsAgent is a hosted, read-only nightly AWS check with a next step per finding.",
-    asOf: "2026-11-28",
+    asOf: "2026-12-07",
     rows: [
       {
         label: "What it does",
-        them: "Describes itself as the world's most widely used open-source cloud security platform. Its homepage claims 2,500+ open checks across 34 providers, mapped to 100+ compliance frameworks.",
+        them: "Describes itself as the most widely used open-source cloud security tool. Its homepage claims 2,500+ open checks across 34 providers, mapped to 100+ compliance frameworks.",
         opsagent: WHAT_IT_DOES,
         sourceUrl: PROWLER_HOME,
       },
@@ -348,7 +349,7 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Changes to your cloud",
-        them: "Cloud scans use read-only access. Prowler Realtime applies fixes only when you enable automatic remediation and configure a dedicated role. The Autonomous Fixer opens a pull request, on paid plans.",
+        them: "Cloud scans use read-only access. Prowler Realtime applies fixes only when you enable automatic remediation and configure a dedicated role. The Autonomous Fixer opens a fix as a pull request.",
         opsagent: NO_CHANGES,
         sourceUrl: PROWLER_HOME,
       },
@@ -372,7 +373,7 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Use from AI agents",
-        them: "A Cloud MCP server at mcp.prowler.com connects Claude, Cursor or any MCP client to Prowler Cloud. Its docs say the server is under active development.",
+        them: "A Cloud MCP server at mcp.prowler.com/mcp connects Claude, Cursor or any MCP client to Prowler Cloud. Its docs say the server is under active development.",
         opsagent: AI_AGENTS,
         sourceUrl: PROWLER_MCP,
       },
@@ -459,7 +460,7 @@ export const COMPARE: CompareEntry[] = [
     title: "Better Stack alternative for small teams · OpsAgent",
     description:
       "Better Stack stores logs, metrics and traces and runs an AI SRE over them. OpsAgent checks your AWS account read-only every night for a flat price.",
-    asOf: "2026-12-03",
+    asOf: "2026-12-07",
     rows: [
       {
         label: "What it does",
@@ -493,15 +494,15 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Changes to your cloud",
-        them: "Its AI SRE can create GitHub pull requests from what it finds. Its AI engineer product, listed as coming soon, would take read-only SSH access to servers when you opt in.",
+        them: "Its AI engineer product, listed as coming soon, would take read-only SSH access to servers when you opt in.",
         opsagent: NO_CHANGES,
-        sourceUrl: BS_PRICING,
+        sourceUrl: BS_HOME,
       },
       {
         label: "Use from AI agents",
-        them: "Its observability is headless by design, with an API it says is built for Claude Code, Codex and OpenCode, and its logs and error tracking each list an MCP server.",
+        them: "Its logs and traces and its error tracking each list an MCP server, and so does its AI SRE, which can also create GitHub pull requests.",
         opsagent: AI_AGENTS,
-        sourceUrl: BS_HOME,
+        sourceUrl: BS_PRICING,
       },
       {
         label: "Where Better Stack fits better",
@@ -715,7 +716,7 @@ export const COMPARE: CompareEntry[] = [
     title: "Robusta alternative for small teams · OpsAgent",
     description:
       "Robusta groups alerts and investigates incidents with an AI agent, on a quote. OpsAgent checks your AWS account read-only every night for a flat price.",
-    asOf: "2026-12-03",
+    asOf: "2026-12-07",
     rows: [
       {
         label: "What it does",
@@ -737,7 +738,7 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Price",
-        them: "A quote, after you tell it your team size and infrastructure. It describes charging once per incident rather than once per duplicate alert, and says its bill scales with unique problems. The $2.50 per investigation shown in its calculator is a benchmark for building your own AI SRE, not a list price.",
+        them: "A quote: tell it a bit about your team and it gets back to you with one.",
         opsagent: PRICE,
         sourceUrl: ROB_PRICING,
       },
@@ -779,7 +780,7 @@ export const COMPARE: CompareEntry[] = [
     title: "NeuBird alternative for small teams · OpsAgent",
     description:
       "NeuBird investigates every alert with an AI SRE, sold in credits on enterprise plans. OpsAgent checks your AWS account read-only every night, from $99.",
-    asOf: "2026-12-03",
+    asOf: "2026-12-07",
     rows: [
       {
         label: "What it does",
@@ -789,13 +790,13 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Who it is for",
-        them: "Teams running production at scale, with enterprise pricing and unlimited users and projects. Its customers include banks, retailers and large software companies.",
+        them: "Large-scale operations: its enterprise plan is custom-priced, with unlimited users and projects.",
         opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
         sourceUrl: NB_PRICING,
       },
       {
         label: "How you get it",
-        them: "Book a demo or start a 14-day trial, then connect sources: it lists 50 or more integrations. It deploys as SaaS or inside your own VPC or VNET.",
+        them: "Book a demo or start a 14-day trial, then connect sources: it says it connects natively with 20 or more tools. It deploys as SaaS or inside your own VPC or VNET.",
         opsagent: SIGN_UP,
         sourceUrl: NB_PRICING,
       },
@@ -843,7 +844,7 @@ export const COMPARE: CompareEntry[] = [
     title: "Checkly alternative for small teams · OpsAgent",
     description:
       "Checkly watches your pages and APIs from outside, from $29 a month per module. OpsAgent checks your AWS account read-only every night for a flat price.",
-    asOf: "2026-12-03",
+    asOf: "2026-12-07",
     rows: [
       {
         label: "What it does",
@@ -853,25 +854,25 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Who it is for",
-        them: "Developers and their agents, monitoring as code. It says plainly that it is not an APM or a log aggregator: it watches the application the way a customer does.",
+        them: "Developers and their agents, monitoring as code.",
         opsagent: "Small engineering teams on AWS with no dedicated ops or SRE person. The buyer is the CTO or lead developer.",
         sourceUrl: CHK_HOME,
       },
       {
         label: "How you get it",
-        them: "Sign up free with no card, run its setup from the command line, then deploy checks to 22 or more locations. Checks can live in your repository as TypeScript or JavaScript.",
+        them: "Sign up free with no card, run its setup from the command line, then deploy checks to 20 or more locations worldwide. Checks can live in your repository as TypeScript or JavaScript.",
         opsagent: SIGN_UP,
         sourceUrl: CHK_HOME,
       },
       {
         label: "Price",
-        them: "Three modules priced separately. Hobby is $0. Starter is $29 a month for Detect, $12 for Communicate and $19 for Resolve, or $24, $9 and $12 billed annually, with 3 users, 50 monitors, 3,000 browser runs and 50 AI root cause analyses. Team is $80, $34 and $49 monthly, with 10 users, 75 monitors, 12,000 browser runs and 150 analyses. Enterprise is quoted, and annual billing saves about 20%.",
+        them: "Three modules priced separately. Hobby is $0. Starter is $29 a month for Detect, $12 for Communicate and $19 for Resolve, or $24, $9 and $12 billed annually, with 3 users, 50 monitors, 3,000 browser runs and 50 AI root cause analyses. Team is $80, $34 and $49 monthly, or $64, $30 and $39 billed annually, with 10 users, 75 monitors, 12,000 browser runs and 150 analyses. Enterprise is quoted, and annual billing saves about 20%.",
         opsagent: PRICE,
         sourceUrl: CHK_PRICING,
       },
       {
         label: "Changes to your cloud",
-        them: "It installs nothing in your infrastructure and tests from outside, the way a customer would. Its write protection guards changes to your monitoring configuration: a write through its CLI returns a confirmation prompt an agent has to answer explicitly.",
+        them: "It installs nothing in your infrastructure and tests from outside, the way a customer would. Through its MCP server, compatible clients ask before any write to your monitoring configuration runs.",
         opsagent: NO_CHANGES,
         sourceUrl: CHK_HOME,
       },
@@ -883,7 +884,7 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Use from AI agents",
-        them: "Built for agents: an MCP server over Streamable HTTP, installable agent skills, and a CLI whose write commands must be confirmed before they run.",
+        them: "Built for agents: an MCP server whose compatible clients ask before any write runs, installable agent skills, and a TypeScript CLI that tests and deploys your monitoring setup.",
         opsagent: AI_AGENTS,
         sourceUrl: CHK_HOME,
       },
@@ -908,7 +909,7 @@ export const COMPARE: CompareEntry[] = [
     heading: "OpsAgent, or Datadog for watching an AWS account",
     description:
       "Datadog monitors hosts from $15 a host a month and reads your cloud read-only. OpsAgent checks your AWS account read-only every night for a flat price.",
-    asOf: "2026-12-03",
+    asOf: "2026-12-07",
     rows: [
       {
         label: "What it does",
@@ -948,7 +949,7 @@ export const COMPARE: CompareEntry[] = [
       },
       {
         label: "Use from AI agents",
-        them: "It publishes an MCP server and a command line tool so assistants can query and act on Datadog data within your existing roles and audit trail.",
+        them: "It publishes an MCP server and a command line tool so assistants can query and act on Datadog data within your existing RBAC roles.",
         opsagent: AI_AGENTS,
         sourceUrl: DD_MCP,
       },

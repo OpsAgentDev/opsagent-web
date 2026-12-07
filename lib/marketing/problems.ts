@@ -55,7 +55,7 @@ export const PROBLEMS: ProblemEntry[] = [
     description: "List the IAM access keys in your AWS account that are old or never used, and rotate them safely. A free checker runs in your browser.",
     heading: "Find old and forgotten IAM access keys in your AWS account",
     lead: "An access key nobody uses is still a live credential. This is how to list the old ones and replace them without breaking an app.",
-    asOf: "2026-11-28",
+    asOf: "2026-12-07",
     facts: [
       { text: "A user can have at most two access keys.", sourceUrl: `${IAM}/id_credentials_access-keys.html` },
       { text: "The credential report shows, per key, when it was created or last changed (access_key_1_last_rotated) and when it was last used (access_key_1_last_used_date).", sourceUrl: `${IAM}/id_credentials_getting-report.html` },
@@ -70,7 +70,7 @@ export const PROBLEMS: ProblemEntry[] = [
       { text: "Create a second key for the user.", command: "aws iam create-access-key --user-name USER", sourceUrl: `${CLI}/iam/create-access-key.html` },
       { text: "Update every application and tool to use the new key.", sourceUrl: `${IAM}/id-credentials-access-keys-update.html` },
       { text: "Check that the old key is no longer used.", command: "aws iam get-access-key-last-used --access-key-id OLD_KEY_ID", sourceUrl: `${CLI}/iam/get-access-key-last-used.html` },
-      { text: "Make the old key inactive instead of deleting it. AWS recommends not deleting it straight away.", command: "aws iam update-access-key --access-key-id OLD_KEY_ID --status Inactive --user-name USER", sourceUrl: `${CLI}/iam/update-access-key.html` },
+      { text: "Make the old key inactive instead of deleting it. AWS recommends not deleting it straight away.", command: "aws iam update-access-key --access-key-id OLD_KEY_ID --status Inactive --user-name USER", sourceUrl: `${IAM}/id-credentials-access-keys-update.html` },
       { text: "After a waiting period with nothing broken, delete it.", command: "aws iam delete-access-key --access-key-id OLD_KEY_ID --user-name USER", sourceUrl: `${CLI}/iam/delete-access-key.html` },
     ],
     check: "checks 02 and 13",
@@ -95,11 +95,11 @@ export const PROBLEMS: ProblemEntry[] = [
     description: "Why an AWS ACM certificate does not renew, how to check its status and fix the DNS record, and how to get warned days before it expires.",
     heading: "Your ACM certificate is expiring or its renewal failed",
     lead: "ACM renews its own certificates only while it can still validate your domain. Here is how to check one and what to fix.",
-    asOf: "2026-11-28",
+    asOf: "2026-12-07",
     facts: [
       { text: "ACM renews a certificate automatically, if you use DNS validation, as long as the certificate is in use and the CNAME validation record stays in place.", sourceUrl: `${ACM}/dns-validation.html` },
       { text: "Deleting the CNAME record stops automatic renewal.", sourceUrl: `${ACM}/dns-validation.html` },
-      { text: "A certificate is eligible for managed renewal when it is associated with another AWS service such as Elastic Load Balancing or CloudFront. An imported certificate and an already expired one are not eligible.", sourceUrl: `${ACM}/managed-renewal.html` },
+      { text: "A certificate is eligible for managed renewal when it is associated with another AWS service such as Elastic Load Balancing or CloudFront, or has been exported since it was issued or last renewed. An imported certificate and an already expired one are not eligible.", sourceUrl: `${ACM}/managed-renewal.html` },
     ],
     find: {
       text: "List your certificates, then look at one: its expiry date, whether it is in use, and its renewal status.",
@@ -131,7 +131,7 @@ export const PROBLEMS: ProblemEntry[] = [
     description: "Find AWS security groups that open SSH, RDP or a database port to the whole internet, and close them. A free checker runs in your browser.",
     heading: "A security group is open to the whole internet",
     lead: "A rule open to 0.0.0.0/0 on SSH, RDP or a database port can be reached by anyone. This is how to list those rules and close them.",
-    asOf: "2026-11-28",
+    asOf: "2026-12-07",
     facts: [
       { text: "A new security group has no inbound rules, so no inbound traffic is allowed until you add rules. A source of 0.0.0.0/0 allows traffic from the internet.", sourceUrl: `${VPC}/security-group-rules.html` },
       { text: "AWS Systems Manager Session Manager provides secure node management without the need to open inbound ports.", sourceUrl: "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html" },
@@ -148,7 +148,8 @@ export const PROBLEMS: ProblemEntry[] = [
     check: "check 03",
     flags: [
       "Critical: a group open to 0.0.0.0/0 or ::/0 on an admin or database port (22, 3389, 3306, 5432, 1433, 27017, 6379, 9200, 5601, 11211, 2375).",
-      "Info: a group open to the world only on other ports, such as 80 and 443 for a public web server.",
+      "Info: a load balancer's group open to the world only on 80 and 443.",
+      "Low: an open group attached to nothing.",
       "It checks the 15-minute urgent set, so a newly opened port is flagged within about 15 minutes, not the next morning.",
     ],
     cannot: [
@@ -237,10 +238,11 @@ export const PROBLEMS: ProblemEntry[] = [
     description: "Check that an AWS CloudTrail trail is logging and GuardDuty is on in each region, and fix what is off. Read-only nightly check.",
     heading: "CloudTrail is not logging, or GuardDuty is switched off",
     lead: "Without a working trail there is no record of who changed what. Without GuardDuty, suspicious activity goes unseen. This is how to check both.",
-    asOf: "2026-11-28",
+    asOf: "2026-12-07",
     facts: [
       { text: "CloudTrail event history shows the past 90 days of management events in an AWS Region. For an ongoing record, create a trail or an event data store.", sourceUrl: TRAIL },
-      { text: "GuardDuty identifies suspicious and potentially malicious activity in your AWS environment. It is a Regional service, and AWS recommends enabling it in all supported Regions.", sourceUrl: `${GD}/guardduty_settingup.html` },
+      { text: "GuardDuty uses threat intelligence feeds and machine learning models to identify suspicious and potentially malicious activity in your AWS environment.", sourceUrl: `${GD}/what-is-guardduty.html` },
+      { text: "GuardDuty is a Regional service, and AWS recommends enabling it in all supported Regions.", sourceUrl: `${GD}/guardduty_settingup.html` },
       { text: "By default, log data is stored in CloudWatch Logs indefinitely. You can change the retention of each log group at any time.", sourceUrl: LOGS },
     ],
     find: {
@@ -273,12 +275,13 @@ export const PROBLEMS: ProblemEntry[] = [
     description: "Find which AWS service jumped on your bill, and the volumes, IP addresses, load balancers and instances you pay for but do not use.",
     heading: "Your AWS bill jumped, or you pay for things you do not use",
     lead: "Most surprise bills are one new resource, or something left behind. This is how to find the day it changed and the idle spend under it.",
-    asOf: "2026-11-28",
+    asOf: "2026-12-07",
     facts: [
       { text: "Cost Explorer refreshes your cost data at least once every 24 hours.", sourceUrl: `${COST}/ce-what-is.html` },
       { text: "Any public IPv4 address that is not used on a resource is charged as idle, at $0.005 an hour at the time of reading.", sourceUrl: "https://aws.amazon.com/vpc/pricing/" },
       { text: "You are charged for each hour or partial hour that an Application Load Balancer is running.", sourceUrl: "https://aws.amazon.com/elasticloadbalancing/pricing/" },
-      { text: "AWS Budgets lets you set spending limits and get alerts when costs approach or exceed them. AWS Cost Anomaly Detection uses machine learning to detect and alert on anomalous spend.", sourceUrl: `${COST}/budgets-managing-costs.html` },
+      { text: "AWS Budgets lets you set spending limits and get alerts when costs approach or exceed them.", sourceUrl: `${COST}/budgets-managing-costs.html` },
+      { text: "AWS Cost Anomaly Detection uses machine learning to detect and alert on anomalous spend.", sourceUrl: `${COST}/manage-ad.html` },
     ],
     find: {
       text: "Print daily cost by service for a date range, then look for the day and the service that moved. Replace the dates.",
