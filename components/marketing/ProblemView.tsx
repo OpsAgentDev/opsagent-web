@@ -18,10 +18,39 @@ const Command = ({ text }: { text: string }) => (
   </div>
 );
 
+/** Article markup: the page is a how-to article whose AWS details were read on `asOf`, plus its breadcrumb. */
+export const problemJsonLd = (entry: ProblemEntry) => {
+  const url = `https://opsagent.dev/problems/${entry.slug}`;
+  const org = { "@type": "Organization", name: "OpsAgent", url: "https://opsagent.dev" };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        headline: entry.heading,
+        description: entry.description,
+        dateModified: entry.asOf,
+        author: org,
+        publisher: org,
+        image: "https://opsagent.dev/opengraph-image.png",
+        mainEntityOfPage: url,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "OpsAgent", item: "https://opsagent.dev" },
+          { "@type": "ListItem", position: 2, name: entry.short, item: url },
+        ],
+      },
+    ],
+  };
+};
+
 /** One problem page, rendered from its data entry. */
 export function ProblemView({ entry }: { entry: ProblemEntry }) {
   return (
     <FeaturePage slug={`problem-${entry.slug}`} kicker="Fix it" title={entry.heading} lead={entry.lead}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(problemJsonLd(entry)) }} />
       <p className="compare-asof">AWS details read from the AWS docs on {longDate(entry.asOf)}. Each one links to its page.</p>
       <FeatureSection Icon={I.ShieldIcon} title="What AWS says">
         <ul>

@@ -12,6 +12,14 @@ describe.each(PROBLEMS)("problem page $slug", (entry) => {
   const html = renderToStaticMarkup(createElement(ProblemView, { entry }));
   const sourced = [...entry.facts, entry.find, ...entry.steps];
 
+  it("carries TechArticle and breadcrumb markup that parses", () => {
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1] ?? "{}"));
+    const graph = blocks.flatMap((b) => b["@graph"] ?? []);
+    const article = graph.find((n) => n["@type"] === "TechArticle");
+    expect(article).toMatchObject({ headline: entry.heading, dateModified: entry.asOf, mainEntityOfPage: `https://opsagent.dev/problems/${entry.slug}` });
+    expect(graph.some((n) => n["@type"] === "BreadcrumbList")).toBe(true);
+  });
+
   it("every AWS statement links to an AWS docs page", () => {
     for (const s of sourced) {
       expect(s.sourceUrl.startsWith("https://")).toBe(true);
