@@ -3,7 +3,7 @@ import { signUp } from "./helpers";
 
 const MAILPIT = process.env.MAILPIT_URL ?? "http://localhost:8025";
 
-const H1 = "Your ops teammate that never sleeps.";
+const H1 = "Your AWS account, checked every night, explained in plain words.";
 
 test("landing renders every section in story order", async ({ page }) => {
   await page.goto("/");
