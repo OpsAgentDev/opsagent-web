@@ -19,7 +19,11 @@ describe("sample report", () => {
     expect(text).not.toMatch(/opsagent-/i);
     expect(text).not.toMatch(/binary/i);
     // Every ARN must carry the placeholder account.
-    for (const arn of text.match(/arn:aws[^\s"'<,]*/g) ?? []) expect(arn).toContain(`::${PLACEHOLDER}:`);
+    // AWS-managed policy ARNs (arn:aws:iam::aws:policy/...) are public and carry no account.
+    for (const arn of text.match(/arn:aws[^\s"'<,]*/g) ?? []) {
+      if (arn.startsWith("arn:aws:iam::aws:policy/")) continue;
+      expect(arn).toContain(`::${PLACEHOLDER}:`);
+    }
   });
 
   it("sample_ids_unique", () => {
@@ -36,7 +40,25 @@ describe("sample report", () => {
   });
 
   it("never claims OpsAgent applies a fix", () => {
-    for (const f of SAMPLE_FINDINGS) expect(f.fix).not.toMatch(/opsagent|we (will|can)/i);
+    for (const f of SAMPLE_FINDINGS) {
+      for (const text of [f.fix, f.consolePath, f.command ?? ""]) expect(text).not.toMatch(/opsagent|we (will|can)/i);
+    }
+  });
+
+  it("every finding shows what was read and the console steps; commands use placeholders or example names", () => {
+    for (const f of SAMPLE_FINDINGS) {
+      expect(f.evidence.length).toBeGreaterThan(20);
+      expect(f.consolePath).toMatch(/console|Sign in|IAM/);
+      if (f.command) expect(f.command).toMatch(/^aws /);
+    }
+    expect(SAMPLE_FINDINGS.filter((f) => f.command).length).toBeGreaterThanOrEqual(3);
+    for (const f of SAMPLE_FINDINGS) expect(html).toContain(f.evidence.replace(/'/g, "&#x27;"));
+  });
+
+  it("findings are click-to-expand with the first open, and say the user runs the fix", () => {
+    expect((html.match(/<details/g) ?? []).length).toBe(SAMPLE_FINDINGS.length);
+    expect((html.match(/<details open/g) ?? []).length).toBe(1);
+    expect(html).toContain("OpsAgent never changes your cloud");
   });
 
   it("briefing summary matches the findings", () => {

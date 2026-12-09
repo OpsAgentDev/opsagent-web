@@ -32,16 +32,28 @@ export default function SampleReport() {
       </section>
       <section aria-labelledby="findings-h">
         <h2 id="findings-h">Findings</h2>
+        <p>Click a finding to see what was read, and the exact steps to fix it. No account needed.</p>
         <ol className="check-cards sample-findings">
-          {SAMPLE_FINDINGS.map((f) => (
+          {SAMPLE_FINDINGS.map((f, i) => (
             <li key={f.id}>
-              <h3>{f.title}</h3>
-              <p>{f.explanation}</p>
-              <dl>
-                <div><dt>Severity and status</dt><dd>{cap(f.severity)}, {f.status}</dd></div>
-                <div><dt>Resource</dt><dd>{f.resource}</dd></div>
-                <div><dt>What to do</dt><dd>{f.fix}</dd></div>
-              </dl>
+              <details open={i === 0}>
+                <summary>
+                  <h3>{f.title}</h3>
+                  <span className={`sample-tag sample-${f.severity}`}>{cap(f.severity)}</span>{" "}
+                  <span className="sample-tag">{cap(f.status)}</span>
+                </summary>
+                <p>{f.explanation}</p>
+                <dl>
+                  <div><dt>Resource</dt><dd>{f.resource}</dd></div>
+                  <div><dt>What was read</dt><dd>{f.evidence}</dd></div>
+                  <div><dt>What to do</dt><dd>{f.fix}</dd></div>
+                  <div><dt>In the console</dt><dd>{f.consolePath}</dd></div>
+                  {f.command && (
+                    <div><dt>Or with the AWS CLI</dt><dd><pre><code>{f.command}</code></pre></dd></div>
+                  )}
+                </dl>
+                <p className="sample-readonly">You run the fix yourself. OpsAgent never changes your cloud.</p>
+              </details>
             </li>
           ))}
         </ol>
