@@ -1,25 +1,140 @@
-/* Directory badges. Markup is verbatim from each directory (their crawlers match it), so do not alter href, src, rel or alt. */
+/* Directory badges in a slow footer carousel. Each badge's markup is verbatim from its directory (their crawlers match it), so do not alter href, src, rel, alt or data attributes. */
 /* eslint-disable @next/next/no-img-element */
-export function FooterBadges() {
-  return (
-    <div className="site-footer-badges">
+import type { ReactNode } from "react";
+
+// Light variants only. Keyed by host so the order and the repeat copy are stable.
+const BADGES: { key: string; node: ReactNode }[] = [
+  {
+    key: "twelve-tools",
+    node: (
+      <a href="https://twelve.tools" target="_blank">
+        <img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" width="148" height="40" />
+      </a>
+    ),
+  },
+  {
+    key: "turbo0",
+    node: (
+      <a href="https://turbo0.com/item/opsagent" target="_blank" rel="noopener noreferrer">
+        <img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" style={{ height: "54px", width: "auto" }} />
+      </a>
+    ),
+  },
+  {
+    key: "startup-fame",
+    node: (
+      <a href="https://startupfa.me/s/opsagent?utm_source=opsagent.dev" target="_blank">
+        <img src="https://startupfa.me/badges/featured-badge-small.webp" alt="OpsAgent - Featured on Startup Fame" width="224" height="36" />
+      </a>
+    ),
+  },
+  {
+    key: "nick-launches",
+    node: (
+      <a href="https://nicklaunches.com/products/opsagent/" target="_blank" rel="noopener">
+        <img src="https://nicklaunches.com/badges/featured.png" alt="OpsAgent on Nick Launches" width="244" height="56" />
+      </a>
+    ),
+  },
+  {
+    key: "aura-plus-plus",
+    node: (
+      <a href="https://auraplusplus.com/projects/opsagent" target="_blank" rel="noopener" title="View this project on Aura++">
+        <img src="https://auraplusplus.com/images/badges/featured-on-light.svg" alt="Featured on Aura++" width="150" height="44" />
+      </a>
+    ),
+  },
+  {
+    key: "needle",
+    node: (
+      <a href="https://useneedle.net/directory/opsagent" target="_blank" rel="noopener noreferrer">
+        <img src="https://api.useneedle.net/api/directory/badges/opsagent.svg" alt="Listed on Needle Directory" height="44" />
+      </a>
+    ),
+  },
+  {
+    key: "found-by-valley",
+    node: (
+      <a href="https://found.joinvalley.co/p/opsagent" target="_blank" title="Found by Valley">
+        <img src="https://found.joinvalley.co/badge/opsagent.svg?style=featured&theme=light" alt="Featured on Found by Valley" width="220" height="54" />
+      </a>
+    ),
+  },
+  {
+    key: "submit-for-backlinks",
+    node: (
+      <a
+        href="https://submitforbacklinks.com/badge/sfE5lnDP98wLNOFzlZfdkY3I?ref=badge" // gitleaks:allow (public badge id, published in the page HTML)
+        target="_blank"
+        rel="noopener"
+        data-s4b-token="sfE5lnDP98wLNOFzlZfdkY3I" // gitleaks:allow
+        data-s4b-theme="light"
+      >
+        <img src="https://submitforbacklinks.com/api/badge/sfE5lnDP98wLNOFzlZfdkY3I.svg?variant=verified&theme=light" alt="OpsAgent , Verified on SubmitForBacklinks" width="220" height="48" loading="lazy" />
+      </a>
+    ),
+  },
+  {
+    key: "themicrosaasdir",
+    node: (
       <a href="https://themicrosaasdir.com/product/opsagent?ref=badge" rel="dofollow">
         <img src="https://themicrosaasdir.com/badge/opsagent.svg" alt="Featured on TheMicroSaaSDir" width="182" height="46" />
       </a>
+    ),
+  },
+  {
+    key: "artificin",
+    node: (
       <a href="https://artificin.com" target="_blank">
         <img src="https://artificin.com/badges/Artificin-badge.png" alt="Featured on Artificin" />
       </a>
+    ),
+  },
+  {
+    key: "publishyoursaas",
+    node: (
       <a href="https://publishyoursaas.com" target="_blank" rel="noopener" data-publishyoursaas-badge="manual-submission">
         <img src="https://publishyoursaas.com/publishyoursaas-badge.svg" alt="Listed on PublishYourSaaS" width="240" height="60" />
       </a>
+    ),
+  },
+  {
+    key: "showmebest",
+    node: (
       <a href="https://showmebest.ai" target="_blank">
         <img src="https://showmebest.ai/badge/feature-badge-white.webp" alt="Featured on ShowMeBestAI" width="220" height="60" />
       </a>
+    ),
+  },
+  {
+    key: "braginpublic",
+    node: (
       <a href="https://braginpublic.com/?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener">
         <img src="https://braginpublic.com/badge?theme=light" alt="Featured on Brag in Public" width="208" height="54" />
       </a>
-      {/* Toolsify's exact text, typo included. */}
+    ),
+  },
+  {
+    key: "toolsify",
+    // Toolsify's exact text, typo included.
+    node: (
       <a href="https://toolsify.ai/" title="Toolsify AI Tools Directory">Toolsify AI Tools Diresctory</a>
+    ),
+  },
+];
+
+/* The second set only makes the loop seamless: hidden from assistive tech, not focusable, and not shown at all unless the carousel moves. */
+export function FooterBadges() {
+  return (
+    <div className="site-footer-badges" aria-label="Directories that list OpsAgent" role="group">
+      <div className="site-footer-badges-track">
+        <ul className="site-footer-badges-set">
+          {BADGES.map((b) => <li key={b.key}>{b.node}</li>)}
+        </ul>
+        <ul className="site-footer-badges-set site-footer-badges-repeat" aria-hidden="true" inert>
+          {BADGES.map((b) => <li key={b.key}>{b.node}</li>)}
+        </ul>
+      </div>
     </div>
   );
 }
