@@ -180,9 +180,20 @@ body:has(.mkt) { background: var(--bg); }
 .mkt .site-footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .mkt .site-footer-guides { flex-basis: 100%; }
 .mkt .site-footer a { color: var(--body); }
-.mkt .site-footer-badges { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 24px; border-top: 1px solid var(--line); }
-.mkt .site-footer-badges img { display: block; height: 40px; width: auto; }
-
+.mkt .site-footer-badges { flex-basis: 100%; overflow: hidden; padding-top: 24px; border-top: 1px solid var(--line); }
+.mkt .site-footer-badges-track { display: flex; }
+.mkt .site-footer-badges-set { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 0; padding: 0; list-style: none; }
+.mkt .site-footer-badges-repeat { display: none; }
+.mkt .site-footer-badges img { display: block; height: 40px !important; width: auto; }
+/* Carousel: only for visitors who have not asked for less motion; otherwise the badges wrap as a static row. */
+@media (prefers-reduced-motion: no-preference) {
+  .mkt .site-footer-badges { -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .mkt .site-footer-badges-track { width: max-content; animation: badge-scroll 80s linear infinite; }
+  .mkt .site-footer-badges-set { flex-wrap: nowrap; flex-shrink: 0; padding-right: 24px; }
+  .mkt .site-footer-badges-repeat { display: flex; }
+  .mkt .site-footer-badges:hover .site-footer-badges-track, .mkt .site-footer-badges:focus-within .site-footer-badges-track { animation-play-state: paused; }
+}
+@keyframes badge-scroll { to { transform: translateX(-50%); } }
 
 .mkt .waitlist { max-width: 460px; }
 .mkt .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
