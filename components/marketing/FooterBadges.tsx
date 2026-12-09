@@ -125,8 +125,8 @@ const BADGES: { key: string; node: ReactNode }[] = [
   {
     key: "saaslineup",
     node: (
-      <a href="https://saaslineup.com/" target="_blank" rel="dofollow">
-        <img src="https://saaslineup.com/badge/opsagent.svg" alt="Featured on SaaSLineup" width="160" height="44" />
+      <a href="https://saaslineup.com/product/opsagent-by-binary-lab?ref=badge" rel="dofollow">
+        <img src="https://saaslineup.com/badge/opsagent-by-binary-lab.svg" alt="Featured on SaaSLineup" width="182" height="46" />
       </a>
     ),
   },
