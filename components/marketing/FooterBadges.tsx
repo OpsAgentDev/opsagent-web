@@ -75,14 +75,6 @@ const BADGES: { key: string; node: ReactNode }[] = [
     ),
   },
   {
-    key: "themicrosaasdir",
-    node: (
-      <a href="https://themicrosaasdir.com/product/opsagent?ref=badge" rel="dofollow">
-        <img src="https://themicrosaasdir.com/badge/opsagent.svg" alt="Featured on TheMicroSaaSDir" width="182" height="46" />
-      </a>
-    ),
-  },
-  {
     key: "artificin",
     node: (
       <a href="https://artificin.com" target="_blank">
@@ -119,14 +111,6 @@ const BADGES: { key: string; node: ReactNode }[] = [
     node: (
       <a href="https://shiporsleep.com/" target="_blank" rel="noopener">
         <img src="https://shiporsleep.com/badges/listed-on-shiporsleep.svg" alt="Listed on ShipOrSleep" width="190" height="56" />
-      </a>
-    ),
-  },
-  {
-    key: "saaslineup",
-    node: (
-      <a href="https://saaslineup.com/product/opsagent-by-binary-lab?ref=badge" rel="dofollow">
-        <img src="https://saaslineup.com/badge/opsagent-by-binary-lab.svg" alt="Featured on SaaSLineup" width="182" height="46" />
       </a>
     ),
   },
