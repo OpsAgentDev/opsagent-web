@@ -125,16 +125,16 @@ const BADGES: { key: string; node: ReactNode }[] = [
   {
     key: "saaslineup",
     node: (
-      <a href="https://saaslineup.com/" target="_blank" rel="dofollow">
-        <img src="https://saaslineup.com/badge/opsagent.svg" alt="Featured on SaaSLineup" width="160" height="44" />
+      <a href="https://saaslineup.com/product/opsagent-by-binary-lab?ref=badge" rel="dofollow">
+        <img src="https://saaslineup.com/badge/opsagent-by-binary-lab.svg" alt="Featured on SaaSLineup" width="182" height="46" />
       </a>
     ),
   },
   {
     key: "allmcps",
     node: (
-      <a href="https://allmcps.com/mcp/opsagent">
-        <img src="https://allmcps.com/api/badge/opsagent?style=directory" alt="OpsAgent on AllMCPs" width="220" height="40" />
+      <a href="https://allmcps.com/mcp/opsagent?verify=bef3e24d-bbb0-41b0-b51e-3611abfb2779">
+        <img src="https://allmcps.com/api/badge/opsagent?style=directory" alt="AllMCPs" height="40" />
       </a>
     ),
   },
