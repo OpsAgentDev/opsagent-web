@@ -133,8 +133,8 @@ const BADGES: { key: string; node: ReactNode }[] = [
   {
     key: "allmcps",
     node: (
-      <a href="https://allmcps.com/mcp/opsagent">
-        <img src="https://allmcps.com/api/badge/opsagent?style=directory" alt="OpsAgent on AllMCPs" width="220" height="40" />
+      <a href="https://allmcps.com/mcp/opsagent?verify=bef3e24d-bbb0-41b0-b51e-3611abfb2779">
+        <img src="https://allmcps.com/api/badge/opsagent?style=directory" alt="AllMCPs" height="40" />
       </a>
     ),
   },

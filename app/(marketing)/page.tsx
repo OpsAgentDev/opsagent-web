@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { SignupCta } from "@/components/marketing/SignupCta";
 import { Agent, Checks, Delivery, PricingPointer, ReadOnly, Trust } from "@/components/marketing/LandingSections";
 import { DashboardSample } from "@/components/marketing/LandingVisuals";
 import { closingLine } from "@/lib/signups";
 import "./home.css";
+
+// AllMCPs ownership check for the directory listing; it must stay in the homepage's served head.
+export const metadata: Metadata = {
+  other: { "allmcps-verification": "allmcps-site-verification=opsagent:bef3e24d-bbb0-41b0-b51e-3611abfb2779" },
+};
 
 // sameAs names the profiles that are this organisation and no other one. The brand name is shared
 // with an unrelated project on GitHub, so without this our entity is ambiguous to a crawler.
