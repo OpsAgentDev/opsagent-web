@@ -115,6 +115,30 @@ const BADGES: { key: string; node: ReactNode }[] = [
     ),
   },
   {
+    key: "shiporsleep",
+    node: (
+      <a href="https://shiporsleep.com/" target="_blank" rel="noopener">
+        <img src="https://shiporsleep.com/badges/listed-on-shiporsleep.svg" alt="Listed on ShipOrSleep" width="190" height="56" />
+      </a>
+    ),
+  },
+  {
+    key: "saaslineup",
+    node: (
+      <a href="https://saaslineup.com/" target="_blank" rel="dofollow">
+        <img src="https://saaslineup.com/badge/opsagent.svg" alt="Featured on SaaSLineup" width="160" height="44" />
+      </a>
+    ),
+  },
+  {
+    key: "allmcps",
+    node: (
+      <a href="https://allmcps.com/mcp/opsagent">
+        <img src="https://allmcps.com/api/badge/opsagent?style=directory" alt="OpsAgent on AllMCPs" width="220" height="40" />
+      </a>
+    ),
+  },
+  {
     key: "toolsify",
     // Toolsify's exact text, typo included.
     node: (
