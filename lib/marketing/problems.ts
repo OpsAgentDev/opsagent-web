@@ -41,6 +41,7 @@ const VPC = "https://docs.aws.amazon.com/vpc/latest/userguide";
 const S3 = "https://docs.aws.amazon.com/AmazonS3/latest/userguide";
 const BPA = `${S3}/access-control-block-public-access.html`;
 const BACKUP = "https://docs.aws.amazon.com/aws-backup/latest/devguide";
+const CONFIG = "https://docs.aws.amazon.com/config/latest/developerguide";
 const TRAIL = "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html";
 const COST = "https://docs.aws.amazon.com/cost-management/latest/userguide";
 const GD = "https://docs.aws.amazon.com/guardduty/latest/ug";
@@ -197,14 +198,18 @@ export const PROBLEMS: ProblemEntry[] = [
     relatedCompare: { slug: "instadevops", label: "OpsAgent vs InstaDevOps" },
     short: "Missing AWS backups",
     title: "No AWS backups or failing backups: find gaps · OpsAgent",
-    description: "Find EC2, EBS and RDS resources with no backup plan, failed backup jobs or one day of retention, and what to change. Read-only check.",
+    description: "Find EC2, EBS and RDS resources in no backup plan, failed backup jobs or 1-day retention, with AWS CLI and Config commands. Read-only check.",
     heading: "Your AWS resources have no working backup",
-    lead: "A backup plan that never finishes a job leaves nothing to restore. This is how to find resources with no plan, failed jobs and thin retention.",
-    asOf: "2026-11-28",
+    lead: "A backup plan that never finishes a job leaves nothing to restore. This is how to find resources with no plan, failed jobs and thin retention, with the commands to run and the AWS Config rules and Backup Audit Manager control that keep checking afterwards.",
+    asOf: "2026-12-10",
     facts: [
       { text: "AWS Backup can assign resources to a plan three ways: explicitly by resource type, all resources, or by tags to include or exclude.", sourceUrl: `${BACKUP}/assigning-resources.html` },
       { text: "For RDS, the backup retention period must be from 0 to 35 days, and setting it to 0 disables automated backups.", sourceUrl: `${CLI}/rds/modify-db-instance.html` },
       { text: "AWS Backup restore testing provides automated and periodic evaluation of restore viability.", sourceUrl: `${BACKUP}/restore-testing.html` },
+      { text: "The AWS Config managed rule ec2-resources-protected-by-backup-plan checks whether EC2 instances are protected by a backup plan. It applies only to running instances, not to instances that are powered down.", sourceUrl: `${CONFIG}/ec2-resources-protected-by-backup-plan.html` },
+      { text: "The AWS Config managed rule ebs-resources-protected-by-backup-plan checks whether EBS volumes are protected by a backup plan.", sourceUrl: `${CONFIG}/ebs-resources-protected-by-backup-plan.html` },
+      { text: "The AWS Config managed rule rds-resources-protected-by-backup-plan checks whether RDS instances are protected by a backup plan.", sourceUrl: `${CONFIG}/rds-resources-protected-by-backup-plan.html` },
+      { text: "AWS Backup Audit Manager audits your backup policies against controls you define. Its control \"Backup resources are included in at least one backup plan\" evaluates whether resources are in a plan, automatically every 24 hours.", sourceUrl: `${BACKUP}/controls-and-remediation.html` },
     ],
     find: {
       text: "List what AWS Backup protects, any failed jobs, and the retention of each RDS database.",
@@ -215,6 +220,8 @@ export const PROBLEMS: ProblemEntry[] = [
       { text: "Add each unprotected resource to a backup plan, by resource, by tag or all resources.", sourceUrl: `${BACKUP}/assigning-resources.html` },
       { text: "For a failed job, open it in the AWS Backup console to read the reason, fix it, then run an on-demand backup.", command: "aws backup list-backup-jobs --by-state FAILED", sourceUrl: `${CLI}/backup/list-backup-jobs.html` },
       { text: "Raise RDS retention above one day, for example to 7.", command: "aws rds modify-db-instance --db-instance-identifier DB_ID --backup-retention-period 7", sourceUrl: `${CLI}/rds/modify-db-instance.html` },
+      { text: "If AWS Config is on, list every resource one of its backup rules calls non-compliant. Use the name you gave the rule, for example the one created from ec2-resources-protected-by-backup-plan, and repeat for the EBS and RDS rules.", command: "aws configservice get-compliance-details-by-config-rule --config-rule-name RULE_NAME --compliance-types NON_COMPLIANT", sourceUrl: `${CLI}/configservice/get-compliance-details-by-config-rule.html` },
+      { text: "To keep checking after the fix, add the Backup Audit Manager control \"Backup resources are included in at least one backup plan\" to an AWS Backup framework (create-framework in the CLI or the AWS Backup console).", sourceUrl: `${BACKUP}/controls-and-remediation.html` },
       { text: "Test a restore. Restore testing runs this on a schedule.", sourceUrl: `${BACKUP}/restore-testing.html` },
     ],
     check: "check 04",
@@ -227,7 +234,7 @@ export const PROBLEMS: ProblemEntry[] = [
     cannot: [
       "It does not run a restore, so it cannot prove a backup restores. It checks that the role is allowed to.",
       "It covers EC2 instances, EBS volumes and RDS databases only, and cannot inspect a vault in another account.",
-      "It never creates a plan or a backup. It connects read-only; you make the changes.",
+      "It never creates a plan or a backup, and it does not turn on AWS Config rules or Backup Audit Manager frameworks for you. It connects read-only; you make the changes.",
     ],
   },
   {

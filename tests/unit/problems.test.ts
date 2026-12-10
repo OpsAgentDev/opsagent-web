@@ -34,7 +34,8 @@ describe.each(PROBLEMS)("problem page $slug", (entry) => {
   });
 
   it("promises no leak detection and no fixes", () => {
-    expect(html).not.toMatch(/detects? (a )?leaked|auto-?remediat|SOC 2|compliant/i);
+    // "non-compliant" and NON_COMPLIANT are AWS Config's own terms for a resource a rule flags; claiming compliance is what is banned.
+    expect(html).not.toMatch(/detects? (a )?leaked|auto-?remediat|SOC 2|(?<!non[-_ ])compliant/i);
     expect(entry.cannot.join(" ")).toMatch(/read-only|never/);
   });
 
