@@ -289,6 +289,17 @@ test("read-only AWS access guide is sourced and in the sitemap and llms.txt", as
   expect(await (await request.get("/llms.txt")).text()).toContain("https://opsagent.dev/docs/read-only-aws-access");
 });
 
+test("trace-a-posture-finding guide is sourced and in the sitemap and llms.txt", async ({ page, request }) => {
+  const res = await page.goto("/docs/trace-a-posture-finding");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: /trace a cloud posture finding/ })).toBeVisible();
+  await expect(page.locator("main")).toContainText("AWS details read from the AWS docs on 10 December 2026");
+  await expect(page.getByRole("link", { name: "AWS docs" }).first()).toHaveAttribute("href", /docs\.aws\.amazon\.com/);
+  await expect(page.locator("main").getByRole("link", { name: "sample report" })).toHaveAttribute("href", "/sample-report");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/docs/trace-a-posture-finding");
+  expect(await (await request.get("/llms.txt")).text()).toContain("https://opsagent.dev/docs/trace-a-posture-finding");
+});
+
 test("sample report is labelled, anonymised, indexed and offers the trial", async ({ page, request }) => {
   const res = await page.goto("/sample-report");
   expect(res?.status()).toBe(200);

@@ -14,6 +14,7 @@ const TOOLS = [
 ];
 const GUIDES = [
   { href: "/docs/read-only-aws-access", label: "Read-only AWS access" },
+  { href: "/docs/trace-a-posture-finding", label: "Trace a posture finding" },
   ...COMPARE.map((c) => ({ href: `/compare/${c.slug}`, label: `vs ${c.name}` })),
   ...PROBLEMS.map((p) => ({ href: `/problems/${p.slug}`, label: p.short })),
   ...TOOLS,
