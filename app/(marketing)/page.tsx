@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   other: { "allmcps-verification": "allmcps-site-verification=opsagent:bef3e24d-bbb0-41b0-b51e-3611abfb2779" },
 };
 
-// sameAs names the profiles that are this organisation and no other one. The brand name is shared
-// with an unrelated project on GitHub, so without this our entity is ambiguous to a crawler.
+// sameAs names the profiles that are this organisation and no other one; only add a profile we
+// control. The brand name is shared with an unrelated project on GitHub and with Google's and AWS's
+// ops agents, so alternateName and disambiguatingDescription keep our entity unambiguous to a crawler.
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -19,7 +20,12 @@ const JSON_LD = {
   name: "OpsAgent",
   url: "https://opsagent.dev",
   logo: "https://opsagent.dev/icon.svg",
-  description: "A read-only ops agent for your cloud.",
+  alternateName: "OpsAgent by Binary Labs",
+  legalName: "Binary Labs LLC",
+  description:
+    "OpsAgent is a read-only AWS checker for small teams: it checks your account every night and explains what is risky in plain words.",
+  disambiguatingDescription:
+    "OpsAgent by Binary Labs checks an AWS account every night, read-only. It is not Google Cloud's Ops Agent or AWS's Ops Agent.",
   sameAs: ["https://github.com/OpsAgentDev"],
 };
 
