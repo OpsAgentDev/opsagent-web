@@ -521,6 +521,18 @@ body:has(.mkt) { background: var(--bg); }
 .mkt .sample-findings { grid-template-columns: minmax(0, 1fr); }
 .mkt .sample-findings > li::after { content: none; }
 .mkt .sample-findings dd { overflow-wrap: anywhere; }
+.mkt .sample-findings summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-right: 36px; }
+.mkt .sample-findings summary::-webkit-details-marker { display: none; }
+.mkt .sample-findings summary h3 { flex: 1 1 100%; margin: 0; }
+.mkt .page .sample-findings summary h3 { margin-top: 0; }
+.mkt .sample-findings summary::after { content: "+"; position: absolute; right: 22px; bottom: 22px; font: 600 18px/1 var(--mono); color: var(--accent); }
+.mkt .sample-findings details[open] summary::after { content: "\2212"; }
+.mkt .sample-findings summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.mkt .sample-tag { font: 600 11.5px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--soft); }
+.mkt .sample-tag.sample-high { color: var(--ink); }
+.mkt .sample-findings pre { margin: 6px 0 0; font-size: 13px; }
+.mkt .sample-findings pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mkt .page .sample-findings .sample-readonly { margin-top: 14px; font-size: 14px; color: var(--soft); }
 
 /* Free paste-and-check tools */
 .mkt .tool { margin-top: 28px; }
