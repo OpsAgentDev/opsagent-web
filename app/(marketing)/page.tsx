@@ -31,10 +31,11 @@ export default function Home() {
       <section className="hero" id="waitlist">
         <div className="hero-text">
           <p className="hero-pill">Read-only. It never changes anything.</p>
-          <h1>Your ops teammate that never sleeps.</h1>
+          <h1>Your AWS account, checked every night, explained in plain words.</h1>
           <p className="lead">
-            OpsAgent is a read-only agent for teams with no ops person. It scans your cloud every night and sends one
-            short briefing each morning. It never changes anything. Today it connects to AWS.
+            OpsAgent is a read-only AI ops agent for teams with no ops person. It scans your AWS account every night
+            and sends one short briefing each morning: what is risky and what to do about it. It never changes
+            anything. AWS is the first supported provider.
           </p>
           <SignupCta source="landing-hero" />
           <p className="hero-note">
