@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dailyCharges, dailyTotals, dayText, flaggedDays, isDay, movers, parseUsd, percentText, periods, serviceChanges, signedUsd, usd } from "@/lib/cost";
+import { CREDITS_SERVICE, dailyCharges, dailyTotals, dayText, flaggedDays, isDay, movers, parseUsd, percentText, periods, serviceChanges, signedUsd, usd } from "@/lib/cost";
 
 const row = (day: string, service: string, amount_usd: string) => ({ day, service, amount_usd });
 /** Day `n` back from 2026-11-30 (n = 0 is the newest day). */
@@ -128,6 +128,12 @@ describe("movers", () => {
     const tiny = serviceChanges([row(back(0), "Tiny", "0.0041"), row(back(1), "Real", "1.0000")], NEWEST);
     const m = movers(tiny);
     expect(m.up.map((c) => c.service)).toEqual(["Real"]);
+  });
+  it("leaves the credits row out: a credit is not a service that spent less", () => {
+    const withCredits = serviceChanges([row(back(0), "A", "10"), row(back(31), "A", "1"), row(back(0), CREDITS_SERVICE, "-10"), row(back(31), CREDITS_SERVICE, "-1")], NEWEST);
+    const m = movers(withCredits);
+    expect(m.up.map((c) => c.service)).toEqual(["A"]);
+    expect(m.down).toEqual([]);
   });
   it("is empty for nothing", () => expect(movers([])).toEqual({ up: [], down: [] }));
 });

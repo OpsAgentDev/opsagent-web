@@ -89,8 +89,12 @@ export function serviceChanges(rows: Row[], newest: string): ServiceChange[] {
     .sort((a, b) => b.current - a.current || a.service.localeCompare(b.service));
 }
 
-/** The services that grew most and fell most (dollars), at most `n` each; unchanged services are in neither. */
-export function movers(changes: ServiceChange[], n = 3) {
+/** The row brain stores every AWS credit and refund in (`CREDITS_SERVICE`): it has its own line, so it is not a service that spent less. */
+export const CREDITS_SERVICE = "AWS credits and refunds";
+
+/** The services that grew most and fell most (dollars), at most `n` each; unchanged services and the credits row are in neither. */
+export function movers(all: ServiceChange[], n = 3) {
+  const changes = all.filter((c) => c.service !== CREDITS_SERVICE);
   const by = (a: ServiceChange, b: ServiceChange) => Math.abs(b.change) - Math.abs(a.change) || a.service.localeCompare(b.service);
   // A change under half a cent renders as "$0.00", which reads as a mistake in a list of the biggest
   // changes, so it is not one.
