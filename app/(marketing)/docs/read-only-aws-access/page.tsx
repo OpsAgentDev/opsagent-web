@@ -7,6 +7,8 @@ import * as I from "@/components/marketing/landing-icons";
 import "../../landing.css";
 
 const AS_OF = "2026-12-03";
+// The managed-policy and boundary sections were read from the AWS docs on this later date.
+const POLICIES_AS_OF = "2026-12-10";
 
 const EXT_ID = "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html";
 const PASSROLE = "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html";
@@ -14,6 +16,13 @@ const LAST_ACCESSED = "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_p
 const TRAIL = "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html";
 const ANALYZER = "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html";
 const SIMULATE = "https://docs.aws.amazon.com/IAM/latest/APIReference/API_SimulatePrincipalPolicy.html";
+const READ_ONLY_POLICY = "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ReadOnlyAccess.html";
+const VIEW_ONLY_POLICY = "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/ViewOnlyAccess.html";
+const SECURITY_AUDIT_POLICY = "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/SecurityAudit.html";
+const BOUNDARIES = "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html";
+const PUT_BOUNDARY = "https://docs.aws.amazon.com/cli/latest/reference/iam/put-role-permissions-boundary.html";
+const SCPS = "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html";
+const DESCRIBE_ORG = "https://docs.aws.amazon.com/cli/latest/reference/organizations/describe-organization.html";
 const DATADOG = "https://docs.datadoghq.com/integrations/amazon_web_services/";
 const TEMPLATE = "https://github.com/OpsAgentDev/aws-read-only-checks/blob/main/policy/opsagent-read-role-v4.yaml";
 
@@ -31,7 +40,7 @@ const articleJsonLd = {
       headline: "How to verify a monitoring vendor's AWS access is really read-only",
       description: "Read the trust and permission policies of a cross-account role, test it, and see what the role actually did.",
       datePublished: AS_OF,
-      dateModified: AS_OF,
+      dateModified: POLICIES_AS_OF,
       author: { "@type": "Organization", name: "OpsAgent", url: "https://opsagent.dev" },
       publisher: { "@type": "Organization", name: "OpsAgent", url: "https://opsagent.dev" },
       mainEntityOfPage: "https://opsagent.dev/docs/read-only-aws-access",
@@ -109,6 +118,45 @@ export default function ReadOnlyAwsAccess() {
         </ol>
       </FeatureSection>
 
+      <FeatureSection Icon={I.ShieldIcon} title="Which AWS managed policy to start from">
+        <p>
+          Vendor guides, and the assistants that summarise them, usually say to start from an AWS managed policy. The three
+          common ones differ in what the role can read. This section was read from the AWS managed-policy reference on{" "}
+          {longDate(POLICIES_AS_OF)}. AWS edits these policies, so open the live version before you rely on it.
+        </p>
+        <ul className="bullets">
+          <li>
+            <strong>ReadOnlyAccess</strong> reads data as well as metadata. It includes <code>s3:Get*</code>,{" "}
+            <code>dynamodb:Query</code> and <code>dynamodb:Scan</code>, <code>logs:Get*</code> and{" "}
+            <code>logs:FilterLogEvents</code>, <code>lambda:Get*</code> and <code>ssm:Get*</code>, so a role with it can
+            read object contents, table rows and log events. <Source href={READ_ONLY_POLICY}>AWS docs</Source>
+          </li>
+          <li>
+            <strong>ViewOnlyAccess</strong> is described as view access to resources and basic metadata. The version read
+            lists and describes resources, and has none of the data reads above.{" "}
+            <Source href={VIEW_ONLY_POLICY}>AWS docs</Source>
+          </li>
+          <li>
+            <strong>SecurityAudit</strong> is described as read access to security configuration metadata, for software that
+            audits an account. It includes <code>s3:GetBucket*</code>, <code>s3:GetObjectAcl</code> and{" "}
+            <code>s3:GetObjectTagging</code>, but not <code>s3:GetObject</code>.{" "}
+            <Source href={SECURITY_AUDIT_POLICY}>AWS docs</Source>
+          </li>
+        </ul>
+        <p>
+          A verb scan is only a first pass. ReadOnlyAccess itself contains action names that start with a write-sounding
+          verb, such as <code>logs:StartQuery</code>, <code>logs:StartLiveTail</code> and <code>s3express:CreateSession</code>.
+          Look each one up in the service&apos;s documentation before you decide.{" "}
+          <Source href={READ_ONLY_POLICY}>AWS docs</Source>
+        </p>
+        <p>To see what a role can read in your account, simulate the data reads. A role built on ViewOnlyAccess or SecurityAudit should come back denied.</p>
+        <Command
+          text={`aws iam simulate-principal-policy \\
+  --policy-source-arn arn:aws:iam::<account-id>:role/<role> \\
+  --action-names s3:GetObject dynamodb:Scan logs:GetLogEvents`}
+        />
+      </FeatureSection>
+
       <FeatureSection Icon={I.UserKeyIcon} title="Read the trust policy and the permission policy">
         <p>Start with the trust policy, then list both kinds of permission policy. Inline policies and attached managed policies are separate reads.</p>
         <Command
@@ -155,10 +203,36 @@ aws iam get-role-policy --role-name <role> --policy-name <name> --query PolicyDo
         </p>
       </FeatureSection>
 
+      <FeatureSection Icon={I.NoWriteIcon} title="Cap the role so it stays read-only">
+        <p>
+          A permissions boundary is a managed policy you set as the maximum permissions for a role. The role can do only
+          what both its own policies and the boundary allow. If the boundary lists only reads, a write policy added to the
+          role later is still blocked.{" "}
+          <Source href={BOUNDARIES}>AWS docs</Source>
+        </p>
+        <Command
+          text={`aws iam put-role-permissions-boundary --role-name <role> --permissions-boundary <policy-arn>`}
+        />
+        <p>
+          <Source href={PUT_BOUNDARY}>AWS CLI reference</Source> An AWS Organizations service control policy sets limits for
+          every role in an account, and grants nothing. It affects only member accounts, not the management account, and it
+          is not available when the organization has only consolidated billing. <Source href={SCPS}>AWS docs</Source> To
+          see which case you are in, run the command below from the account. If the account is not in an organization, there
+          is no service control policy to use and the boundary is your lever.
+        </p>
+        <Command text={`aws organizations describe-organization --query 'Organization.[FeatureSet,MasterAccountId]'`} />
+        <p>
+          <Source href={DESCRIBE_ORG}>AWS CLI reference</Source> The output shows the feature set (<code>ALL</code> means
+          service control policies can be used) and the management account&apos;s ID.
+        </p>
+      </FeatureSection>
+
       <FeatureSection Icon={I.CheckIcon} title="A five-minute checklist">
         <ul className="bullets">
           <li>The trust policy names the vendor&apos;s account and requires an <code>sts:ExternalId</code> condition.</li>
           <li>No <code>&quot;Action&quot;: &quot;*&quot;</code>, and no write verbs the tool does not need.</li>
+          <li>Simulating <code>s3:GetObject</code>, <code>dynamodb:Scan</code> and <code>logs:GetLogEvents</code> is denied, unless the tool really reads that data.</li>
+          <li>A permissions boundary caps the role at the reads you accepted.</li>
           <li><code>iam:PassRole</code> is absent, or scoped to one named role.</li>
           <li>CloudTrail shows no write events from the role&apos;s sessions in the last 90 days.</li>
           <li>Last-accessed lists the reads the product needs, and nothing surprising.</li>
