@@ -13,6 +13,15 @@ describe("seo", () => {
     expect(urls).toContain("https://opsagent.dev/pricing");
     expect(urls.every((u) => new URL(u).origin === "https://opsagent.dev")).toBe(true);
   });
+  it("dated pages carry their own as-of date as lastModified, others carry none", () => {
+    const entries = sitemap();
+    const backup = entries.find((e) => e.url === "https://opsagent.dev/problems/missing-aws-backups");
+    expect(backup?.lastModified).toBe("2026-12-10");
+    for (const e of entries) {
+      if (e.lastModified !== undefined) expect(String(e.lastModified)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+    expect(entries.find((e) => e.url === "https://opsagent.dev/pricing")?.lastModified).toBeUndefined();
+  });
   it("robots allows all and points to the sitemap", () => {
     expect(robots().sitemap).toBe("https://opsagent.dev/sitemap.xml");
     expect(robots().rules).toMatchObject({ allow: "/" });
