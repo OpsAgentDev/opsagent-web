@@ -206,7 +206,8 @@ aws iam get-role-policy --role-name <role> --policy-name <name> --query PolicyDo
       <FeatureSection Icon={I.NoWriteIcon} title="Cap the role so it stays read-only">
         <p>
           A permissions boundary is a managed policy you set as the maximum permissions for a role. The role can do only
-          what both its own policies and the boundary allow, so a write policy added to the role later is still blocked.{" "}
+          what both its own policies and the boundary allow. If the boundary lists only reads, a write policy added to the
+          role later is still blocked.{" "}
           <Source href={BOUNDARIES}>AWS docs</Source>
         </p>
         <Command
