@@ -25,7 +25,7 @@
 - [OpsAgent vs Checkly](https://opsagent.dev/compare/checkly): Nightly read-only AWS checks for a flat price vs outside-in uptime, API and browser checks with AI root cause analysis; sourced and dated.
 - [OpsAgent vs Datadog](https://opsagent.dev/compare/datadog): Nightly read-only AWS checks for a flat price vs host-based infrastructure monitoring with logs, traces and AI investigations; sourced and dated.
 - [Find old and forgotten IAM access keys](https://opsagent.dev/problems/old-iam-access-keys): How to list old or never-used AWS access keys and rotate them safely; links the free credential report checker.
-- [ACM certificate expiring or renewal failed](https://opsagent.dev/problems/acm-certificate-expiring): Why ACM does not renew a certificate, how to check it and fix the DNS record.
+- [ACM certificate expiring or renewal failed](https://opsagent.dev/problems/acm-certificate-expiring): Why ACM does not renew a certificate, how to fix it, and how to be warned about ACM, imported and IAM certificates before they expire.
 - [Security group open to the whole internet](https://opsagent.dev/problems/security-group-open-to-the-world): Find security groups open to 0.0.0.0/0 on admin ports and close them; links the free checker.
 - [Public S3 bucket and block public access](https://opsagent.dev/problems/public-s3-bucket): Find S3 buckets that are public or have block public access off, and turn it on.
 - [No AWS backups or failed backup jobs](https://opsagent.dev/problems/missing-aws-backups): Find EC2, EBS and RDS resources with no plan, failed jobs or one day of retention.
