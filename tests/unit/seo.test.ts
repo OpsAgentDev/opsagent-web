@@ -27,5 +27,8 @@ describe("seo", () => {
     // The brand name is shared with an unrelated GitHub project; sameAs is what separates them.
     expect(ld.sameAs).toContain("https://github.com/OpsAgentDev");
     for (const url of ld.sameAs) expect(new URL(url).protocol).toBe("https:");
+    expect(ld.alternateName).toBe("OpsAgent by Binary Labs");
+    expect(ld.legalName).toBe("Binary Labs LLC");
+    expect(ld.disambiguatingDescription).toContain("not Google Cloud's Ops Agent or AWS's Ops Agent");
   });
 });
