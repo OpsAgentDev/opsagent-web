@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
 
-// Light variants only. Keyed by host so the order and the repeat copy are stable.
+// Light variants only, except where a directory gives both (neeed, huzzler). Keyed by host so the order and the repeat copy are stable.
 const BADGES: { key: string; node: ReactNode }[] = [
   {
     key: "twelve-tools",
@@ -119,6 +119,26 @@ const BADGES: { key: string; node: ReactNode }[] = [
     node: (
       <a href="https://allmcps.com/mcp/opsagent?verify=bef3e24d-bbb0-41b0-b51e-3611abfb2779">
         <img src="https://allmcps.com/api/badge/opsagent?style=directory" alt="AllMCPs" height="40" />
+      </a>
+    ),
+  },
+  {
+    // Neeed's and Huzzler's markup is verbatim, rel="nofollow" included (link policy: directory links are never followed). Each
+    // has a second image for the other theme; marketing.css shows one by theme, and the link itself is unchanged.
+    key: "neeed",
+    node: (
+      <a href="https://neeed.directory/products/your-product?utm_source=your-product" target="_blank" rel="nofollow noopener">
+        <img className="badge-for-light" src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" height="20" />
+        <img className="badge-for-dark" src="https://neeed.directory/badges/neeed-badge-dark.svg" alt="Featured on neeed.directory" width="139" height="20" />
+      </a>
+    ),
+  },
+  {
+    key: "huzzler",
+    node: (
+      <a href="https://huzzler.so/products/sqDJGE4nQS/opsagent-dev?utm_source=huzzler_product_website&utm_medium=badge&utm_campaign=free_listing" target="_blank" rel="nofollow noopener noreferrer">
+        <img className="badge-for-dark" alt="Huzzler Embed Badge" src="https://huzzler.so/assets/images/embeddable-badges/featured.png" width="159" height="55" />
+        <img className="badge-for-light" alt="Huzzler Embed Badge" src="https://huzzler.so/assets/images/embeddable-badges/featured-light.png" width="159" height="55" />
       </a>
     ),
   },

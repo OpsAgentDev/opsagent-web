@@ -18,3 +18,28 @@ describe("footer", () => {
     for (const href of hrefs) expect(html).toContain(`href="${href}"`);
   });
 });
+
+describe("footer directory badges", () => {
+  const html = renderToStaticMarkup(createElement(SiteFooter));
+  const anchors = (href: string) => html.match(new RegExp(`<a [^>]*href="${href.replace(/[?&.]/g, (c) => `\\${c}`)}"[^>]*>`, "g")) ?? [];
+
+  it("links Neeed and Huzzler exactly as the directories gave them, nofollow, with an image per theme", () => {
+    const neeed = "https://neeed.directory/products/your-product?utm_source=your-product";
+    const huzzler = "https://huzzler.so/products/sqDJGE4nQS/opsagent-dev?utm_source=huzzler_product_website&amp;utm_medium=badge&amp;utm_campaign=free_listing";
+    for (const [href, rel] of [[neeed, "nofollow noopener"], [huzzler, "nofollow noopener noreferrer"]] as [string, string][]) {
+      const found = anchors(href);
+      expect(found.length).toBeGreaterThan(0);
+      for (const a of found) expect(a).toContain(`rel="${rel}"`);
+    }
+    for (const src of [
+      "https://neeed.directory/badges/neeed-badge-light.svg",
+      "https://neeed.directory/badges/neeed-badge-dark.svg",
+      "https://huzzler.so/assets/images/embeddable-badges/featured.png",
+      "https://huzzler.so/assets/images/embeddable-badges/featured-light.png",
+    ]) expect(html).toContain(`src="${src}"`);
+  });
+
+  it("never marks a footer link dofollow", () => {
+    expect(html).not.toMatch(/dofollow/i);
+  });
+});
