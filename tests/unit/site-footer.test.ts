@@ -24,7 +24,7 @@ describe("footer directory badges", () => {
   const anchors = (href: string) => html.match(new RegExp(`<a [^>]*href="${href.replace(/[?&.]/g, (c) => `\\${c}`)}"[^>]*>`, "g")) ?? [];
 
   it("links Neeed and Huzzler exactly as the directories gave them, nofollow, with an image per theme", () => {
-    const neeed = "https://neeed.directory/products/your-product?utm_source=your-product";
+    const neeed = "https://neeed.directory/products/opsagent-by-binary-lab?utm_source=opsagent-by-binary-lab";
     const huzzler = "https://huzzler.so/products/sqDJGE4nQS/opsagent-dev?utm_source=huzzler_product_website&amp;utm_medium=badge&amp;utm_campaign=free_listing";
     for (const [href, rel] of [[neeed, "nofollow noopener"], [huzzler, "nofollow noopener noreferrer"]] as [string, string][]) {
       const found = anchors(href);
