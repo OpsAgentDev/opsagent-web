@@ -127,7 +127,7 @@ const BADGES: { key: string; node: ReactNode }[] = [
     // has a second image for the other theme; marketing.css shows one by theme, and the link itself is unchanged.
     key: "neeed",
     node: (
-      <a href="https://neeed.directory/products/your-product?utm_source=your-product" target="_blank" rel="nofollow noopener">
+      <a href="https://neeed.directory/products/opsagent-by-binary-lab?utm_source=opsagent-by-binary-lab" target="_blank" rel="nofollow noopener">
         <img className="badge-for-light" src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" height="20" />
         <img className="badge-for-dark" src="https://neeed.directory/badges/neeed-badge-dark.svg" alt="Featured on neeed.directory" width="139" height="20" />
       </a>
