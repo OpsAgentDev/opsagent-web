@@ -29,8 +29,15 @@ describe("newerRoleNote", () => {
     expect(note).toContain("keeps working without it");
     expect(note).not.toContain("narrower");
   });
+  it("tells a version 4 connection that a newer role adds the restore-test line", () => {
+    const note = newerRoleNote(aws("4"));
+    expect(note).toContain("A newer read role is available.");
+    expect(note).toContain("last successful restore test");
+    expect(note).toContain("keeps working without it");
+    expect(note).not.toContain("narrower");
+  });
   it("is silent for the current version, a turned-off connection and other providers", () => {
-    expect(newerRoleNote(aws("4"))).toBeNull();
+    expect(newerRoleNote(aws("5"))).toBeNull();
     expect(newerRoleNote(aws("1", "disconnected"))).toBeNull();
     expect(newerRoleNote({ provider: "fake", status: "connected", template_version: "1" })).toBeNull();
   });
