@@ -18,7 +18,7 @@ const ADVANCED = "https://docs.aws.amazon.com/config/latest/developerguide/query
 const SELECT = "https://docs.aws.amazon.com/cli/latest/reference/configservice/select-resource-config.html";
 const LOOKUP = "https://docs.aws.amazon.com/cli/latest/reference/cloudtrail/lookup-events.html";
 const TRAIL = "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html";
-const TEMPLATE = "https://github.com/OpsAgentDev/aws-read-only-checks/blob/main/policy/opsagent-read-role-v4.yaml";
+const TEMPLATE = "https://github.com/OpsAgentDev/aws-read-only-checks/blob/main/policy/opsagent-read-role-v5.yaml";
 
 export const metadata: Metadata = {
   title: "Trace a cloud posture finding to its resource and change · OpsAgent",
