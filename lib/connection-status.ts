@@ -45,7 +45,7 @@ const UPDATE_STACK = "To switch, update the stack in your AWS console with the c
 
 /**
  * What a newer AWS read role would add for a connection made from an older template (the
- * current one is version 4), or null. The connection works as it is: the Aurora cluster
+ * current one is version 5), or null. The connection works as it is: the Aurora cluster
  * snapshot and role trust policy checks start once the role allows their extra reads. Public
  * disk snapshots are checked on every version. Brain treats a missing version as 1.
  */
@@ -58,6 +58,8 @@ export function newerRoleNote(c: { provider: string; status: string; template_ve
     return `A newer read role is available. It adds the reads that let OpsAgent check Aurora cluster snapshots for public sharing and IAM role trust policies. This connection keeps working without them, and those checks start once the role has them. ${UPDATE_STACK}`;
   if (version === "3")
     return `A newer read role is available. It adds the read that lets OpsAgent check IAM role trust policies: who can assume each role. This connection keeps working without it, and that check starts once the role has it. ${UPDATE_STACK}`;
+  if (version === "4")
+    return `A newer read role is available. It adds the read that lets OpsAgent report your last successful restore test in the weekly. This connection keeps working without it, and that line starts once the role has it. ${UPDATE_STACK}`;
   return null;
 }
 
