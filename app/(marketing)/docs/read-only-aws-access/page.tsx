@@ -24,7 +24,7 @@ const PUT_BOUNDARY = "https://docs.aws.amazon.com/cli/latest/reference/iam/put-r
 const SCPS = "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html";
 const DESCRIBE_ORG = "https://docs.aws.amazon.com/cli/latest/reference/organizations/describe-organization.html";
 const DATADOG = "https://docs.datadoghq.com/integrations/amazon_web_services/";
-const TEMPLATE = "https://github.com/OpsAgentDev/aws-read-only-checks/blob/main/policy/opsagent-read-role-v4.yaml";
+const TEMPLATE = "https://github.com/OpsAgentDev/aws-read-only-checks/blob/main/policy/opsagent-read-role-v5.yaml";
 
 export const metadata: Metadata = {
   title: "Read-only AWS access: verify a vendor's IAM role · OpsAgent",
