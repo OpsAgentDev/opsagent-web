@@ -39,6 +39,18 @@ describe("footer directory badges", () => {
     ]) expect(html).toContain(`src="${src}"`);
   });
 
+  it("links ShapelessAI as given, nofollow noopener noreferrer, in the server-rendered footer", () => {
+    const found = anchors("https://shapelessai.com/ai-tools/opsagent?utm_source=opsagent.dev");
+    expect(found.length).toBeGreaterThan(0);
+    for (const a of found) {
+      expect(a).toContain('rel="nofollow noopener noreferrer"');
+      expect(a).toContain('target="_blank"');
+      expect(a).toContain('title="OpsAgent - Featured on ShapelessAI"');
+    }
+    expect(html).toContain('src="https://shapelessai.com/brand/logo-mark.png"');
+    expect(html).toContain("FEATURED ON");
+  });
+
   it("never marks a footer link dofollow", () => {
     expect(html).not.toMatch(/dofollow/i);
   });

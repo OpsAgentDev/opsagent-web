@@ -143,6 +143,26 @@ const BADGES: { key: string; node: ReactNode }[] = [
     ),
   },
   {
+    // ShapelessAI's markup, converted to JSX (style string -> object); href, target, rel, title and the image src are as given.
+    // The footer's 40px image rule would resize the 30px logo, so marketing.css exempts this badge.
+    key: "shapelessai",
+    node: (
+      <a
+        href="https://shapelessai.com/ai-tools/opsagent?utm_source=opsagent.dev"
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        title="OpsAgent - Featured on ShapelessAI"
+        style={{ display: "inline-flex", alignItems: "center", gap: "12px", height: "56px", padding: "0 20px 0 14px", borderRadius: "14px", background: "#f8f8f4", border: "1.5px solid #cbd9f2", boxSizing: "border-box", textDecoration: "none", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif", lineHeight: 1 }}
+      >
+        <img src="https://shapelessai.com/brand/logo-mark.png" alt="" width="54" height="30" style={{ display: "block", height: "30px", width: "auto" }} />
+        <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          <span style={{ fontSize: "10px", fontWeight: 700, letterSpacing: ".16em", color: "#595f66" }}>FEATURED ON</span>
+          <span style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-.02em", color: "#08090b" }}>Shapeless<span style={{ color: "#2e66db" }}>AI</span></span>
+        </span>
+      </a>
+    ),
+  },
+  {
     key: "toolsify",
     // Toolsify's exact text, typo included.
     node: (
