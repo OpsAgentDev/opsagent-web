@@ -53,14 +53,6 @@ const BADGES: { key: string; node: ReactNode }[] = [
     ),
   },
   {
-    key: "found-by-valley",
-    node: (
-      <a href="https://found.joinvalley.co/p/opsagent" target="_blank" title="Found by Valley">
-        <img src="https://found.joinvalley.co/badge/opsagent.svg?style=featured&theme=light" alt="Featured on Found by Valley" width="220" height="54" />
-      </a>
-    ),
-  },
-  {
     key: "submit-for-backlinks",
     node: (
       <a
