@@ -51,6 +51,14 @@ describe("footer directory badges", () => {
     expect(html).toContain("FEATURED ON");
   });
 
+  it("shows the Hype Star badge as a plain img at its own size, noopener nofollow", () => {
+    const found = anchors("https://hypestar.org/?utm_source=supporter_badge&amp;utm_medium=referral&amp;utm_campaign=hype_star_badge");
+    expect(found.length).toBeGreaterThan(0);
+    for (const a of found) expect(a).toContain('rel="noopener nofollow"');
+    expect(html).toContain('src="https://hypestar.org/badges/support-hype-star-auto-v2.svg" alt="Verified" width="140" height="24"');
+    expect(html).not.toContain("<noscript");
+  });
+
   it("never marks a footer link dofollow", () => {
     expect(html).not.toMatch(/dofollow/i);
   });

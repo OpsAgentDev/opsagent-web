@@ -155,6 +155,15 @@ const BADGES: { key: string; node: ReactNode }[] = [
     ),
   },
   {
+    // Hype Star's markup verbatim (class -> className), rel="noopener nofollow" included. marketing.css keeps its 140x24 size.
+    key: "hype-star",
+    node: (
+      <a className="hypestar-badge hypestar-badge--auto" data-hypestar-theme="auto" href="https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge" target="_blank" rel="noopener nofollow">
+        <img className="hypestar-badge__image" src="https://hypestar.org/badges/support-hype-star-auto-v2.svg" alt="Verified" width="140" height="24" loading="lazy" decoding="async" />
+      </a>
+    ),
+  },
+  {
     key: "toolsify",
     // Toolsify's exact text, typo included.
     node: (

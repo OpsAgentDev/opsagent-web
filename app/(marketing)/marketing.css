@@ -186,6 +186,7 @@ body:has(.mkt) { background: var(--bg); }
 .mkt .site-footer-badges-repeat { display: none; }
 .mkt .site-footer-badges img { display: block; height: 40px !important; width: auto; }
 .mkt .site-footer-badges a[href^="https://shapelessai.com/"] img { height: 30px !important; }
+.mkt .site-footer-badges img.hypestar-badge__image { height: 24px !important; }
 /* Badges with a dark and a light image show the one for the theme (dark is the default; same three cases as the palette in globals.css). */
 .mkt .site-footer-badges img.badge-for-light { display: none; }
 :root[data-theme="light"] .mkt .site-footer-badges img.badge-for-light { display: block; }
