@@ -96,7 +96,7 @@ export function CompareView({ entry }: { entry: CompareEntry }) {
         </p>
         <ul>
           {sources.map((href) => (
-            <li key={href}><a href={href} rel="noopener noreferrer" target="_blank">{href}</a></li>
+            <li key={href}><a href={href} rel="noopener noreferrer" target="_blank">{href.replace(/^https:\/\/|\/$/g, "")}</a></li>
           ))}
         </ul>
       </section>
