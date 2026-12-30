@@ -69,7 +69,7 @@ const BADGES: { key: string; node: ReactNode }[] = [
   {
     key: "artificin",
     node: (
-      <a href="https://artificin.com" target="_blank">
+      <a href="https://artificin.com" target="_blank" rel="nofollow noopener">
         <img src="https://artificin.com/badges/Artificin-badge.png" alt="Featured on Artificin" />
       </a>
     ),
